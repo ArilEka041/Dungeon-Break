@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Reaper
+  m_Controller: {fileID: 9100000, guid: d92b0bf0e7270a24b97515bb7cc7da1e, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 80d4b31bb65cf4943bbce494c739bd7e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 80d4b31bb65cf4943bbce494c739bd7e, type: 2}

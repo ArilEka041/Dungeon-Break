@@ -104,3 +104,15 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# VS Code
+.vscode/
+
+# Visual Studio solution/config files (already in root, not just Assets)
+*.slnx
+*.csproj
+UpgradeLog.htm
+.vsconfig
+
+# ignore.conf (local tool config, usually not needed in repo)
+ignore.conf

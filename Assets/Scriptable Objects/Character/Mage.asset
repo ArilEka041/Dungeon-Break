@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaa5f610936be943a8791f8af7239bd, type: 3}
+  m_Name: Mage
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterData
+  icon: {fileID: -7582522387685710772, guid: 35b273b06b728a743bd9e557857334cb, type: 3}
+  name: Rusdi
+  fullName: Mas Rusdi
+  characterDescription: Permanent +1 projectile (all weapons)
+  startingWeapon: {fileID: 11400000, guid: 4b3db88bf945344488e14804742d13a0, type: 2}
+  stats:
+    maxHealth: 120
+    recovery: 0
+    armor: 0
+    moveSpeed: 1
+    might: 1
+    area: 1
+    speed: 1
+    duration: 1
+    amount: 1
+    cooldown: 1
+    luck: 1
+    growth: 1
+    greed: 1
+    curse: 1
+    magnet: 1
+    revival: 0
