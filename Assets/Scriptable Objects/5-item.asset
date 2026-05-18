@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7985aa5e4b5815c4f9308370dd77af96, type: 3}
+  m_Name: 5-item
+  m_EditorClassIdentifier: Assembly-CSharp::TreasureChestDropProfile
+  profileName: 5-item
+  luckScaling: 1
+  baseDropChance: 0
+  animDuration: 13
+  hasFireworks: 1
+  fireworksDelay: 1
+  noOfItems: 5
+  beamColors:
+  - {r: 0.81568635, g: 0.25490198, b: 0.43529415, a: 0.6}
+  - {r: 0.82745105, g: 0.59607846, b: 0.47450984, a: 0.6}
+  - {r: 0.8470589, g: 0.59607846, b: 0.48627454, a: 0.6}
+  - {r: 0.9725491, g: 0.9803922, b: 0.41960788, a: 0.6}
+  - {r: 0.972549, g: 0.98039216, b: 0.41960785, a: 0.6}
+  delayTime: 13.6
+  delayedBeams: 2
+  hasCurvedBeams: 1
+  curveBeamsSpawnTime: 9
+  maxCoins: 200
+  minCoins: 300
+  openingSound: {fileID: 8300000, guid: 354ef295fa3bffc44a27c919245f035e, type: 3}
