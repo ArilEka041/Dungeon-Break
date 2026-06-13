@@ -168,6 +168,8 @@ public class UIPowerSelectorEditor : Editor
                 selector.Select,
                 powerUps[i]
             );
+            // Name the toggle GameObject after the power up so runtime lookups can find it.
+            tog.gameObject.name = powerUps[i].name;
         }
 
         // Registers the changes to be saved when done.

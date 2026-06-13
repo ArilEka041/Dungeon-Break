@@ -27,6 +27,7 @@ public class UIPowerSelector : MonoBehaviour
 
     private int purchasedLevel = 0;
     private int previewLevel = 1;
+    private bool subscribedToSaveManager = false;
 
     [Header("Description Box")]
     public TextMeshProUGUI powerName;
@@ -35,27 +36,69 @@ public class UIPowerSelector : MonoBehaviour
     public TextMeshProUGUI powerPrice;
     public Button buyButton;
 
+    // Cached reference to any TextMeshProUGUI inside the buy button (optional)
+    private TextMeshProUGUI buyButtonText;
+
     void Start()
     {
+        SubscribeToSaveManagerIfAvailable();
+
+        // If SaveManager is already available, initialize now; otherwise defer
         if (SaveManager.Instance != null)
         {
-            SaveManager.Instance.OnPowerUpsChanged += SyncTicksForAll;
-            SaveManager.Instance.OnPowerUpsChanged += RefreshUIAfterLoad;
+            SyncTicksForAll();
+            if (defaultPowerUp)
+                Select(defaultPowerUp);
+        }
+        else
+        {
+            // Set the selected power locally and wait for SaveManager to trigger full refresh.
+            if (defaultPowerUp)
+                selectedPowerUp = defaultPowerUp;
         }
 
-        SyncTicksForAll();
-
-        if (defaultPowerUp)
-            Select(defaultPowerUp);
+        // Ensure buy button is not interactable until SaveManager is ready
+        if (buyButton != null)
+        {
+            buyButtonText = buyButton.GetComponentInChildren<TextMeshProUGUI>();
+            if (SaveManager.Instance == null)
+                SetLoadingState(true);
+        }
     }
 
     void OnDestroy()
     {
-        if (SaveManager.Instance != null)
+        UnsubscribeFromSaveManager();
+    }
+
+    void Update()
+    {
+        // If SaveManager wasn't available during Start, try to subscribe when it appears.
+        if (!subscribedToSaveManager)
+            SubscribeToSaveManagerIfAvailable();
+    }
+
+    void SubscribeToSaveManagerIfAvailable()
+    {
+        if (SaveManager.Instance != null && !subscribedToSaveManager)
+        {
+            SaveManager.Instance.OnPowerUpsChanged += SyncTicksForAll;
+            SaveManager.Instance.OnPowerUpsChanged += RefreshUIAfterLoad;
+            subscribedToSaveManager = true;
+            // Sync now that we have save data available.
+            SyncTicksForAll();
+            RefreshUIAfterLoad();
+        }
+    }
+
+    void UnsubscribeFromSaveManager()
+    {
+        if (subscribedToSaveManager && SaveManager.Instance != null)
         {
             SaveManager.Instance.OnPowerUpsChanged -= SyncTicksForAll;
             SaveManager.Instance.OnPowerUpsChanged -= RefreshUIAfterLoad;
         }
+        subscribedToSaveManager = false;
     }
 
     void RefreshUIAfterLoad()
@@ -65,7 +108,27 @@ public class UIPowerSelector : MonoBehaviour
             purchasedLevel = SaveManager.Instance.GetLevel(selectedPowerUp);
             previewLevel = Mathf.Clamp(purchasedLevel + 1, 1, selectedPowerUp.maxLevel);
             RefreshUI();
+            // Enable buy button only after UI has been refreshed with save data
+            if (buyButton != null)
+            {
+                SetLoadingState(false);
+                Debug.Log(
+                    $"UIPowerSelector: save loaded, enabled buy button at: {Time.realtimeSinceStartup}"
+                );
+            }
         }
+    }
+
+    void SetLoadingState(bool loading)
+    {
+        if (buyButton != null)
+            buyButton.interactable = !loading;
+
+        if (powerPrice != null)
+            powerPrice.text = loading ? "Loading..." : powerPrice.text;
+
+        if (buyButtonText != null)
+            buyButtonText.text = loading ? "Loading..." : "Buy";
     }
 
     Toggle FindToggle(PowerUpData powerUp)
@@ -75,6 +138,7 @@ public class UIPowerSelector : MonoBehaviour
 
         foreach (Transform child in transform)
         {
+            // First try direct name match on the toggle GameObject
             if (child.name == powerUp.name)
             {
                 if (child.TryGetComponent(out Toggle toggle))
@@ -84,6 +148,27 @@ public class UIPowerSelector : MonoBehaviour
                 }
 
                 return null;
+            }
+
+            // Otherwise try to match by the displayed Name text under Content/Name
+            if (child.TryGetComponent(out Toggle t2))
+            {
+                Transform content = child.Find("Content");
+                if (content != null)
+                {
+                    Transform nameTransform = content.Find("Name");
+                    if (
+                        nameTransform != null
+                        && nameTransform.TryGetComponent(out TextMeshProUGUI nameText)
+                    )
+                    {
+                        if (nameText.text == powerUp.name)
+                        {
+                            cachedTogglesButtons[powerUp] = t2;
+                            return t2;
+                        }
+                    }
+                }
             }
         }
 
@@ -139,10 +224,7 @@ public class UIPowerSelector : MonoBehaviour
     public void SyncTicksForAll()
     {
         if (SaveManager.Instance == null)
-        {
-            Debug.LogWarning("SaveManager is not available. Cannot sync ticks.");
             return;
-        }
 
 #if UNITY_EDITOR
         PowerUpData[] allPowerUps = GetAllPowerUps();
@@ -159,6 +241,9 @@ public class UIPowerSelector : MonoBehaviour
     void SyncTicks(PowerUpData powerUp)
     {
         if (powerUp == null)
+            return;
+
+        if (SaveManager.Instance == null)
             return;
 
         int currentLevel = SaveManager.Instance.GetLevel(powerUp);
@@ -178,7 +263,16 @@ public class UIPowerSelector : MonoBehaviour
 
         selectedPowerUp = powerUp;
 
-        purchasedLevel = SaveManager.Instance.GetLevel(powerUp);
+        if (SaveManager.Instance != null)
+        {
+            purchasedLevel = SaveManager.Instance.GetLevel(powerUp);
+        }
+        else
+        {
+            purchasedLevel = 0;
+            // SaveManager not yet available; purchasedLevel remains 0 until save loads.
+        }
+
         previewLevel = Mathf.Clamp(purchasedLevel + 1, 1, powerUp.maxLevel);
 
         RefreshUI();
@@ -212,7 +306,8 @@ public class UIPowerSelector : MonoBehaviour
 
         powerName.text = selectedPowerUp.name;
         powerDescription.text = levelData.description;
-        selectedPowerIcon.sprite = levelData.icon;
+        if (selectedPowerIcon != null)
+            selectedPowerIcon.sprite = selectedPowerUp.icon;
 
         UpdateLevelTicks();
     }
@@ -235,6 +330,12 @@ public class UIPowerSelector : MonoBehaviour
     {
         if (!selectedPowerUp)
             return;
+
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogWarning("SaveManager not initialized. Can't purchase power up yet.");
+            return;
+        }
 
         if (purchasedLevel >= selectedPowerUp.maxLevel)
         {

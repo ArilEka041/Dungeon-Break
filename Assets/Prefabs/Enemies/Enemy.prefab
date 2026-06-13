@@ -174,7 +174,7 @@ MonoBehaviour:
     dropRate: 50
   - name: Coin
     itemPrefab: {fileID: 8369363978812409186, guid: 5a34141197a200242873c85a77ee604e, type: 3}
-    dropRate: 30
+    dropRate: 100
 --- !u!212 &5554400815321574998
 SpriteRenderer:
   serializedVersion: 2

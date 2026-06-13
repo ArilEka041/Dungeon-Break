@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// Base class for both the Passive and Weapon classes. It is prinarily intended
@@ -7,20 +7,26 @@ using System.Collections.Generic;
 /// </summary>
 public abstract class Item : MonoBehaviour
 {
-    public int currentLevel = 1, maxLevel = 1;
-    [HideInInspector] public ItemData data;
+    public int currentLevel = 1,
+        maxLevel = 1;
+
+    [HideInInspector]
+    public ItemData data;
     protected ItemData.Evolution[] evolutionData;
     protected PlayerInventory inventory;
     protected PlayerStats owner;
 
-    public PlayerStats Owner {get{return owner;}}
+    public PlayerStats Owner
+    {
+        get { return owner; }
+    }
 
     [System.Serializable]
     public class LevelData
     {
-        public string name, description;
+        public string name,
+            description;
     }
-
 
     public virtual void Initialize(ItemData data)
     {
@@ -46,7 +52,8 @@ public abstract class Item : MonoBehaviour
         // the inventory.
         foreach (ItemData.Evolution e in evolutionData)
         {
-            if (CanEvolve(e, levelUpAmount)) possibleEvolutions.Add(e);
+            if (CanEvolve(e, levelUpAmount))
+                possibleEvolutions.Add(e);
         }
 
         return possibleEvolutions.ToArray();
@@ -58,11 +65,18 @@ public abstract class Item : MonoBehaviour
         // Cannot evolve if the item hasn't reached the level to evolve.
         if (evolution.evolutionLevel > currentLevel + levelUpAmount)
         {
-            Debug.LogWarning(string.Format("Cannot evolve {0} to level {1} as it is not at level {2} yet.", name, evolution.evolutionLevel, currentLevel + levelUpAmount));
+            Debug.LogWarning(
+                string.Format(
+                    "Cannot evolve {0} to level {1} as it is not at level {2} yet.",
+                    name,
+                    evolution.evolutionLevel,
+                    currentLevel + levelUpAmount
+                )
+            );
             return false;
         }
 
-         //Check to see if all the catalysts are in the inventory.
+        //Check to see if all the catalysts are in the inventory.
         foreach (ItemData.Evolution.Config c in evolution.catalysts)
         {
             Item item = inventory.Get(c.itemType);
@@ -72,32 +86,40 @@ public abstract class Item : MonoBehaviour
                 return false;
             }
         }
-        
+
         return true;
     }
 
     // AttempEvolution will spawn a new weapon for the character, and remove all
     // the weapons that are supposed to be consumed.
 
-    public virtual bool AttemptEvolution(ItemData.Evolution evolutionData, int levelUpAmount = 1, bool updateUI = true)
+    public virtual bool AttemptEvolution(
+        ItemData.Evolution evolutionData,
+        int levelUpAmount = 1,
+        bool updateUI = true
+    )
     {
-        if (!CanEvolve(evolutionData, levelUpAmount)) return false;
+        if (!CanEvolve(evolutionData, levelUpAmount))
+            return false;
 
         // Should we consumed passives / weapons?
-        bool consumePassives = (evolutionData.consumes & ItemData.Evolution.Consumption.passives) > 0;
+        bool consumePassives =
+            (evolutionData.consumes & ItemData.Evolution.Consumption.passives) > 0;
         bool consumeWeapons = (evolutionData.consumes & ItemData.Evolution.Consumption.weapons) > 0;
 
         // Loop throught all the catalysts and check if we should consume them.
         foreach (ItemData.Evolution.Config c in evolutionData.catalysts)
         {
-            if (c.itemType is PassiveData && consumePassives) inventory.Remove((this as Passive).data, true);
-            else if (c.itemType is WeaponData && consumeWeapons) inventory.Remove((this as Weapon).data, true);
+            if (c.itemType is PassiveData && consumePassives)
+                inventory.Remove((this as Passive).data, true);
+            else if (c.itemType is WeaponData && consumeWeapons)
+                inventory.Remove((this as Weapon).data, true);
 
             // Add the new weapon onto our inventory.
             inventory.Add(evolutionData.outcome.itemType, updateUI);
         }
 
-            return true;
+        return true;
     }
 
     public virtual bool CanLevelUp()
@@ -108,7 +130,8 @@ public abstract class Item : MonoBehaviour
     // Whenever an item levels up, attempt to make it evolve.
     public virtual bool DoLevelUp(bool updateUI = true)
     {
-        if (evolutionData == null) return true;
+        if (evolutionData == null)
+            return true;
 
         // Tries to evolve into every listed evolution of this weapon,
         // if the weapon's evolution condition is levelling up.
