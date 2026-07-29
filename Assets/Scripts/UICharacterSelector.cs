@@ -1,8 +1,8 @@
-using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine.UI;
 using TMPro;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class UICharacterSelector : MonoBehaviour
 {
@@ -26,7 +26,8 @@ public class UICharacterSelector : MonoBehaviour
     void Start()
     {
         // If there is a default character assigned, select it on scene load.
-        if (defaultCharacter) Select(defaultCharacter);
+        if (defaultCharacter)
+            Select(defaultCharacter);
     }
 
     public static CharacterData[] GetAllCharaterDataAssets()
@@ -40,7 +41,9 @@ public class UICharacterSelector : MonoBehaviour
         {
             if (assetPath.EndsWith(".asset"))
             {
-                CharacterData characterData = AssetDatabase.LoadAssetAtPath<CharacterData>(assetPath);
+                CharacterData characterData = AssetDatabase.LoadAssetAtPath<CharacterData>(
+                    assetPath
+                );
                 if (characterData != null)
                 {
                     characters.Add(characterData);
@@ -48,7 +51,7 @@ public class UICharacterSelector : MonoBehaviour
             }
         }
 #else
-        Debug.LogWarning("This function cannot be called on builds.")
+        Debug.LogWarning("This function cannot be called on builds.");
 #endif
         return characters.ToArray();
     }
@@ -63,7 +66,8 @@ public class UICharacterSelector : MonoBehaviour
         {
             // Randomly pick a character if we are playing from the Editor.
             CharacterData[] characters = GetAllCharaterDataAssets();
-            if (characters.Length > 0) return characters[Random.Range(0, characters.Length)];
+            if (characters.Length > 0)
+                return characters[Random.Range(0, characters.Length)];
         }
         return null;
     }

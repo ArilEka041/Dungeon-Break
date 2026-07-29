@@ -14,12 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   icon: {fileID: 3507397081363183864, guid: 2773c8b939ec2ba4ca50abb75e67ebbb, type: 3}
   maxLevel: 8
-  evolutionData: []
+  evolutionData:
+  - name: Advance Predator Magic Missile
+    condition: 0
+    consumes: 2
+    evolutionLevel: 1
+    catalysts:
+    - itemType: {fileID: 11400000, guid: ac72c796e3b7a4148b89efe1a4d6b2c3, type: 2}
+      level: 5
+    - itemType: {fileID: 11400000}
+      level: 8
+    outcome:
+      itemType: {fileID: 11400000, guid: 340eb1ab68000434c8681a19b53d72c7, type: 2}
+      level: 1
   behaviour: ProjectileWeapon
   baseStats:
     name: Magic Missile
     description: Fires in the faced directiopn
-    projectilePrefab: {fileID: 9039540594881172392, guid: 10c089d4ac215a644b86962016b4de74, type: 3}
+    projectilePrefab: {fileID: 8664794129265617994, guid: b1706f8dccc8a334c8bbbf0f7487f720, type: 3}
     auraPrefab: {fileID: 0}
     hitEffect: {fileID: 1360901416966606834, guid: a1f30ae0b01a8b04a8835329754428da, type: 3}
     procEffect: {fileID: 0}
@@ -30,7 +42,7 @@ MonoBehaviour:
       width: 0
       height: 0
     lifespan: 3
-    damage: 6.5
+    damage: 7
     damageVariance: 2
     area: 1
     speed: 10

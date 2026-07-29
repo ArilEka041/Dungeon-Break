@@ -1,22 +1,21 @@
-using UnityEngine;
-using System.Collections.Generic;
-using UnityEngine.UI;
-using TMPro;
 using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerStats : EntityStats
 {
     CharacterData characterData;
     public CharacterData.Stats baseStats;
-    [SerializeField] CharacterData.Stats actualStats;
+
+    [SerializeField]
+    CharacterData.Stats actualStats;
 
     public CharacterData.Stats Stats
     {
         get { return actualStats; }
-        set
-        {
-            actualStats = value;
-        }
+        set { actualStats = value; }
     }
     public CharacterData.Stats Actual
     {
@@ -24,16 +23,15 @@ public class PlayerStats : EntityStats
     }
 
     [Header("Base Health")]
-    [SerializeField] private float baseMaxHealth = 100f;   // <-- field baru
+    [SerializeField]
+    private float baseMaxHealth = 100f; // <-- field baru
 
-    public float MaxHealth => baseMaxHealth * actualStats.maxHealth;   // <-- properti baru
-
+    public float MaxHealth => baseMaxHealth * actualStats.maxHealth; // <-- properti baru
     #region Current Stats Properties
 
     public float CurrentHealth
     {
         get { return health; }
-
         // If we try and set the current health, the UI interface
         // on the pause screen will also be updated.
         set
@@ -83,7 +81,6 @@ public class PlayerStats : EntityStats
     public Image healthBar;
     public Image expBar;
     public TMP_Text levelText;
-
 
     void Awake()
     {
@@ -147,6 +144,11 @@ public class PlayerStats : EntityStats
             }
         }
 
+        // Add power-up stats from the inventory.
+        foreach (PowerUp pow in inventory.powerUps)
+        {
+            actualStats += pow.GetBoosts();
+        }
         // Create a variable to store all the cumulative multiplier values.
         CharacterData.Stats multiplier = new CharacterData.Stats
         {
@@ -165,7 +167,7 @@ public class PlayerStats : EntityStats
             greed = 1f,
             curse = 1f,
             magnet = 1f,
-            revival = 1
+            revival = 1,
         };
 
         foreach (Buff b in activeBuffs)
@@ -197,29 +199,52 @@ public class PlayerStats : EntityStats
 
     void LevelUpChecker()
     {
-        if (expirience >= expirienceCap)
+        // Loop (bukan rekursi) supaya tidak stack overflow, plus safety-break
+        // untuk jaga-jaga kalau levelRanges salah konfigurasi (expirienceCap
+        // tidak pernah naik, misalnya bernilai 0 atau level melewati semua range).
+        int safetyCounter = 0;
+
+        while (expirience >= expirienceCap)
         {
+            safetyCounter++;
+            if (safetyCounter > 1000)
+            {
+                Debug.LogError(
+                    "LevelUpChecker: expirienceCap sepertinya tidak pernah naik (cek konfigurasi Level Ranges). "
+                        + "Loop dihentikan paksa untuk mencegah crash."
+                );
+                break;
+            }
+
             level++;
             expirience -= expirienceCap;
 
-            int expirienceCapIncrease = 0;
-            // Update expirience cap based on the new level
+            bool foundRange = false;
             foreach (LevelRange range in levelRanges)
             {
                 if (level >= range.startLevel && level <= range.endLevel)
                 {
                     expirienceCap = range.expirienceCapIncrease;
+                    foundRange = true;
                     break;
                 }
             }
-            expirienceCap += expirienceCapIncrease;
+
+            if (!foundRange)
+                Debug.LogWarning(
+                    $"LevelUpChecker: tidak ada Level Range untuk level {level}, expirienceCap tetap {expirienceCap}."
+                );
+
+            if (expirienceCap <= 0)
+            {
+                Debug.LogError(
+                    "LevelUpChecker: expirienceCap <= 0, loop dihentikan paksa untuk mencegah infinite loop."
+                );
+                break;
+            }
 
             UpdateLevelText();
-
             GameManager.instance.StartLevelUp();
-
-            if (expirience >= expirienceCap)
-                LevelUpChecker();
         }
     }
 
@@ -235,7 +260,6 @@ public class PlayerStats : EntityStats
 
     public override void TakeDamage(float dmg)
     {
-
         // If the player is not currently invincible, reduce health and start invincibility
         if (!isInvincible)
         {
@@ -248,7 +272,8 @@ public class PlayerStats : EntityStats
                 CurrentHealth -= dmg;
 
                 // Play damage effect if assigned
-                if (damageEffect) Destroy(Instantiate(damageEffect, transform.position, Quaternion.identity), 5f);
+                if (damageEffect)
+                    Destroy(Instantiate(damageEffect, transform.position, Quaternion.identity), 5f);
 
                 // Check death
                 if (CurrentHealth <= 0)
@@ -259,7 +284,11 @@ public class PlayerStats : EntityStats
             else
             {
                 // Damage blocked
-                if (blockedEffect) Destroy(Instantiate(blockedEffect, transform.position, Quaternion.identity), 5f);
+                if (blockedEffect)
+                    Destroy(
+                        Instantiate(blockedEffect, transform.position, Quaternion.identity),
+                        5f
+                    );
             }
 
             invincibilityTimer = invicibilityDuration;
@@ -290,8 +319,8 @@ public class PlayerStats : EntityStats
 
     void Revive()
     {
-        actualStats.revival--;                 // kurangi 1 revive
-        CurrentHealth = MaxHealth * 0.5f;      // darah kembali 50%
+        actualStats.revival--; // kurangi 1 revive
+        CurrentHealth = MaxHealth * 0.5f; // darah kembali 50%
         invincibilityTimer = invicibilityDuration; // invincible sebentar
         isInvincible = true;
 
@@ -300,6 +329,7 @@ public class PlayerStats : EntityStats
 
         UpdateHealthBar();
     }
+
     public override void RestoreHealth(float amount)
     {
         // Only heal the player if they are not at max health

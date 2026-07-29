@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mage
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   icon: {fileID: -7582522387685710772, guid: 35b273b06b728a743bd9e557857334cb, type: 3}
-  name: Rusdi
-  fullName: Mas Rusdi
+  name: Childe
+  fullName: 'Childe Manaburn '
   characterDescription: Permanent +1 projectile (all weapons)
   startingWeapon: {fileID: 11400000, guid: 4b3db88bf945344488e14804742d13a0, type: 2}
   stats:

@@ -12,11 +12,12 @@ public class AuraWeapon : Weapon
         // Try to replace the aura the weapon has with a new one
         if (currentStats.auraPrefab)
         {
-            if (currentAura) Destroy(currentAura);
+            if (currentAura)
+                Destroy(currentAura);
             currentAura = Instantiate(currentStats.auraPrefab, transform);
             currentAura.weapon = this;
-            currentAura.owner = owner;            
-            
+            currentAura.owner = owner;
+
             float area = GetArea();
             currentAura.transform.localScale = new Vector3(area, area, area);
         }
@@ -24,19 +25,25 @@ public class AuraWeapon : Weapon
 
     public override void OnUnequip()
     {
-        if (currentAura) Destroy(currentAura);
+        if (currentAura)
+            Destroy(currentAura);
     }
 
     public override bool DoLevelUp(bool updateUI = true)
     {
-        if (!base.DoLevelUp(updateUI)) return false;
+        if (!base.DoLevelUp(updateUI))
+            return false;
 
         OnEquip(); // Ensure that the aura is refreshed if a different aura is assigned for a higher level.
 
         // If there is an aura attached to this weapon, we update the aura.
         if (currentAura)
         {
-            currentAura.transform.localScale = new Vector3(currentStats.area, currentStats.area, currentStats.area);
+            currentAura.transform.localScale = new Vector3(
+                currentStats.area,
+                currentStats.area,
+                currentStats.area
+            );
         }
         return true;
     }

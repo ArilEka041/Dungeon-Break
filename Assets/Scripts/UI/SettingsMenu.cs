@@ -1,7 +1,7 @@
-using UnityEngine;
-using UnityEngine.Audio;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
+using UnityEngine.Audio;
 
 public class SettingsMenu : MonoBehaviour
 {
@@ -13,7 +13,6 @@ public class SettingsMenu : MonoBehaviour
     public UnityEngine.UI.Slider volumeSlider;
     public UnityEngine.UI.Toggle fullscreenToggle;
     public UnityEngine.UI.Toggle muteToggle;
-
 
     private Resolution[] resolutions;
 
@@ -39,8 +38,10 @@ public class SettingsMenu : MonoBehaviour
             string option = $"{resolutions[i].width} x {resolutions[i].height}";
             options.Add(option);
 
-            if (resolutions[i].width == Screen.currentResolution.width &&
-                resolutions[i].height == Screen.currentResolution.height)
+            if (
+                resolutions[i].width == Screen.currentResolution.width
+                && resolutions[i].height == Screen.currentResolution.height
+            )
             {
                 currentResolutionIndex = i;
             }
@@ -65,6 +66,7 @@ public class SettingsMenu : MonoBehaviour
         audioMixer.SetFloat("MasterVolume", pendingMuted ? -80f : pendingVolume);
         MarkDirty();
     }
+
     public void SetQuality(int qualityIndex)
     {
         pendingQualityIndex = qualityIndex;
@@ -80,6 +82,7 @@ public class SettingsMenu : MonoBehaviour
     public void SetMute(bool isMuted)
     {
         pendingMuted = isMuted;
+        audioMixer.SetFloat("MasterVolume", pendingMuted ? -80f : pendingVolume);
         MarkDirty();
     }
 
@@ -152,15 +155,12 @@ public class SettingsMenu : MonoBehaviour
         // Revert mixer explicitly
         audioMixer.SetFloat(
             "MasterVolume",
-            PlayerPrefs.GetInt("Muted", 0) == 1 ? -80f :
-            PlayerPrefs.GetFloat("Volume", 0f)
+            PlayerPrefs.GetInt("Muted", 0) == 1 ? -80f : PlayerPrefs.GetFloat("Volume", 0f)
         );
 
         LoadSettings();
         CloseIfOpen();
     }
-
-
 
     void CloseIfOpen()
     {

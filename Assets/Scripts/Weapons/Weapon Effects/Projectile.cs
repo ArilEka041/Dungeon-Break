@@ -1,4 +1,4 @@
-    using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// Component that you attach to all projectile prefabs. All spawned projectile will fly in the direction
@@ -7,7 +7,12 @@
 [RequireComponent(typeof(Rigidbody2D))]
 public class Projectile : WeaponEffect
 {
-    public enum DamageSource { projectile, owner };
+    public enum DamageSource
+    {
+        projectile,
+        owner,
+    };
+
     public DamageSource damageSource = DamageSource.projectile;
     public bool hasAutoAim = false;
     public Vector3 rotationSpeed = new Vector3(0, 0, 0);
@@ -28,20 +33,24 @@ public class Projectile : WeaponEffect
 
         // Prevent the area from being 0, as it hides the projectile.
         float area = weapon.GetArea();
-        if(area <= 0) area = 1;
+        if (area <= 0)
+            area = 1;
         transform.localScale = new Vector3(
             area * Mathf.Sign(transform.localScale.x),
-            area * Mathf.Sign(transform.localScale.y), 1
+            area * Mathf.Sign(transform.localScale.y),
+            1
         );
 
         // Set how much piercing this object has.
         piercing = stats.piercing;
 
         // Destroy the projectile after its lifespan expires.
-        if (stats.lifespan > 0) Destroy(gameObject, stats.lifespan);
+        if (stats.lifespan > 0)
+            Destroy(gameObject, stats.lifespan);
 
         // if the projectile is auto-aiming, automatically find a suitable target.
-        if (hasAutoAim) AcquireAutoAimFacing();
+        if (hasAutoAim)
+            AcquireAutoAimFacing();
     }
 
     // if the projectile is homing, it will automatically find a suitable target
@@ -77,7 +86,8 @@ public class Projectile : WeaponEffect
         if (rb.bodyType == RigidbodyType2D.Kinematic)
         {
             Weapon.Stats stats = weapon.GetStats();
-            transform.position += transform.right * stats.speed * weapon.Owner.Stats.speed * Time.fixedDeltaTime;
+            transform.position +=
+                transform.right * stats.speed * weapon.Owner.Stats.speed * Time.fixedDeltaTime;
             rb.MovePosition(transform.position);
             transform.Rotate(rotationSpeed * Time.fixedDeltaTime);
         }
@@ -93,7 +103,10 @@ public class Projectile : WeaponEffect
         {
             // If there is an owner, and the damage source is set to owner,
             // calculate knockback using the owner instead of the projectile.
-            Vector3 source = damageSource == DamageSource.owner && owner ? owner.transform.position : transform.position;
+            Vector3 source =
+                damageSource == DamageSource.owner && owner
+                    ? owner.transform.position
+                    : transform.position;
 
             // Deals damage
             es.TakeDamage(GetDamage(), source);
@@ -124,6 +137,7 @@ public class Projectile : WeaponEffect
         }
 
         // Destroy the projectile if it has no more piercing left.
-        if (piercing <= 0) Destroy(gameObject);
+        if (piercing <= 0)
+            Destroy(gameObject);
     }
 }

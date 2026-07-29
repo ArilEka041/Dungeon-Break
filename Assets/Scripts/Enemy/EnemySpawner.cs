@@ -1,7 +1,7 @@
-using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic;
 using NUnit.Framework;
+using UnityEngine;
 
 [System.Obsolete("EnemySpawner is deprecated, please use SpawnManager instead.")]
 public class EnemySpawner : MonoBehaviour
@@ -52,14 +52,18 @@ public class EnemySpawner : MonoBehaviour
     void Update()
     {
         // Check if the current wave is completed
-        if(currentWaveCount < waves.Count && waves[currentWaveCount].spawnCount == 0 && !isWaveActive) // Check if wave is completed
+        if (
+            currentWaveCount < waves.Count
+            && waves[currentWaveCount].spawnCount == 0
+            && !isWaveActive
+        ) // Check if wave is completed
         {
             StartCoroutine(BeginNextWave());
         }
         spawnTimer += Time.deltaTime;
 
         // Check if it's time to spawn the next enemy
-        if(spawnTimer >= waves[currentWaveCount].spawnInterval)
+        if (spawnTimer >= waves[currentWaveCount].spawnInterval)
         {
             SpawnEnemies();
             spawnTimer = 0f;
@@ -74,7 +78,7 @@ public class EnemySpawner : MonoBehaviour
         yield return new WaitForSeconds(waveInterval);
 
         // Move to the next wave if available
-        if(currentWaveCount < waves.Count - 1)
+        if (currentWaveCount < waves.Count - 1)
         {
             isWaveActive = false;
             currentWaveCount++;
@@ -98,11 +102,13 @@ public class EnemySpawner : MonoBehaviour
     /// This method will stop spawning enemies if the maximum allowed enemies are already present.
     /// The method will only spawn enemies in a particular wave until it is time for the next wave's enemies to be spawned.
     /// </summary>
-
     void SpawnEnemies()
     {
         // Check if we can spawn more enemies in the current wave
-        if(waves[currentWaveCount].spawnCount < waves[currentWaveCount].waveQuota && !maxEnemiesReached)
+        if (
+            waves[currentWaveCount].spawnCount < waves[currentWaveCount].waveQuota
+            && !maxEnemiesReached
+        )
         {
             // Iterate through each enemy group in the current wave
             foreach (var enemyGroup in waves[currentWaveCount].enemyGroups)
@@ -111,14 +117,21 @@ public class EnemySpawner : MonoBehaviour
                 if (enemyGroup.spawnCount < enemyGroup.enemyCount)
                 {
                     // Spawn the enemy at a random spawn point relative to the player
-                    Instantiate(enemyGroup.enemyPrefab, player.position + relativeSpawnPoints[Random.Range(0, relativeSpawnPoints.Count)].position, Quaternion.identity);
+                    Instantiate(
+                        enemyGroup.enemyPrefab,
+                        player.position
+                            + relativeSpawnPoints[
+                                Random.Range(0, relativeSpawnPoints.Count)
+                            ].position,
+                        Quaternion.identity
+                    );
 
                     enemyGroup.spawnCount++;
                     waves[currentWaveCount].spawnCount++;
                     enemiesAlive++;
 
                     // Limit the number of enemies alive to the maximum allowed
-                    if(enemiesAlive >= maxEnemiesAllowed)
+                    if (enemiesAlive >= maxEnemiesAllowed)
                     {
                         maxEnemiesReached = true;
                         return;
@@ -135,7 +148,7 @@ public class EnemySpawner : MonoBehaviour
         enemiesAlive--;
 
         // Reset maxEnemiesReached flag if we are below the limit
-        if(enemiesAlive < maxEnemiesAllowed)
+        if (enemiesAlive < maxEnemiesAllowed)
         {
             maxEnemiesReached = false;
         }

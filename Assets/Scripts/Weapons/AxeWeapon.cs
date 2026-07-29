@@ -12,9 +12,9 @@ public class AxeWeapon : ProjectileWeapon
     protected override Vector2 GetSpawnOffset(float spawnAngle = 0)
     {
         return new Vector2(
-            Random.Range(currentStats.spawnVariance.xMin, currentStats.spawnVariance.xMax),
-            Random.Range(currentStats.spawnVariance.yMin, currentStats.spawnVariance.yMax)
-        ) + new Vector2(0, 0.5f); // nudge above player center
+                Random.Range(currentStats.spawnVariance.xMin, currentStats.spawnVariance.xMax),
+                Random.Range(currentStats.spawnVariance.yMin, currentStats.spawnVariance.yMax)
+            ) + new Vector2(0, 0.5f); // nudge above player center
     }
 
     protected override bool Attack(int attackCount = 1)
@@ -26,7 +26,8 @@ public class AxeWeapon : ProjectileWeapon
             return false;
         }
 
-        if (!CanAttack()) return false;
+        if (!CanAttack())
+            return false;
 
         float spawnAngle = GetSpawnAngle();
 

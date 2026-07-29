@@ -1,13 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer))]
 public class EnemyStats : EntityStats
 {
     [System.Serializable]
     public struct Resistances
     {
-        [Range(-1f, 1f)] public float freeze, kill, debuff;
+        [Range(-1f, 1f)]
+        public float freeze,
+            kill,
+            debuff;
 
         // To allow us to multiply the resistances.
         public static Resistances operator *(Resistances r, float factor)
@@ -39,28 +41,51 @@ public class EnemyStats : EntityStats
     [System.Serializable]
     public struct Stats
     {
-        public float maxHealth, moveSpeed, damage, knockbackMultiplier;
+        public float maxHealth,
+            moveSpeed,
+            damage,
+            knockbackMultiplier;
         public Resistances resistances;
 
         [System.Flags]
-        public enum Boostable { health = 1, moveSpeed = 2, damage = 4, knockbackMultiplier = 8, resistances = 16 }
-        public Boostable curseBoosts, levelBoosts;
+        public enum Boostable
+        {
+            health = 1,
+            moveSpeed = 2,
+            damage = 4,
+            knockbackMultiplier = 8,
+            resistances = 16,
+        }
+
+        public Boostable curseBoosts,
+            levelBoosts;
 
         private static Stats Boost(Stats s1, float factor, Boostable boostable)
         {
-            if ((boostable & Boostable.health) != 0) s1.maxHealth *= factor;
-            if ((boostable & Boostable.moveSpeed) != 0) s1.moveSpeed *= factor;
-            if ((boostable & Boostable.damage) != 0) s1.damage *= factor;
-            if ((boostable & Boostable.knockbackMultiplier) != 0) s1.knockbackMultiplier /= factor;
-            if ((boostable & Boostable.resistances) != 0) s1.resistances *= factor;
+            if ((boostable & Boostable.health) != 0)
+                s1.maxHealth *= factor;
+            if ((boostable & Boostable.moveSpeed) != 0)
+                s1.moveSpeed *= factor;
+            if ((boostable & Boostable.damage) != 0)
+                s1.damage *= factor;
+            if ((boostable & Boostable.knockbackMultiplier) != 0)
+                s1.knockbackMultiplier /= factor;
+            if ((boostable & Boostable.resistances) != 0)
+                s1.resistances *= factor;
             return s1;
         }
 
         // Use the multiply operator for curse.
-        public static Stats operator *(Stats s1, float factor) { return Boost(s1, factor, s1.curseBoosts); }
+        public static Stats operator *(Stats s1, float factor)
+        {
+            return Boost(s1, factor, s1.curseBoosts);
+        }
 
         // Use the XDR operator for level boosted stats.
-        public static Stats operator ^(Stats s1, float factor) { return Boost(s1, factor, s1.levelBoosts); }
+        public static Stats operator ^(Stats s1, float factor)
+        {
+            return Boost(s1, factor, s1.levelBoosts);
+        }
 
         // Use the add operator to add stats to the enemy.
         public static Stats operator +(Stats s1, Stats s2)
@@ -86,7 +111,13 @@ public class EnemyStats : EntityStats
         }
     }
 
-    public Stats baseStats = new Stats { maxHealth = 10, moveSpeed = 1, damage = 3, knockbackMultiplier = 1 };
+    public Stats baseStats = new Stats
+    {
+        maxHealth = 10,
+        moveSpeed = 1,
+        damage = 3,
+        knockbackMultiplier = 1,
+    };
     Stats actualStats;
     public Stats Actual
     {
@@ -127,12 +158,14 @@ public class EnemyStats : EntityStats
         // If the debuff is a freeze, we check for freeze resistance.
         // Roll a number and if it succeeds, we ignore the freeze.
         if ((data.type & BuffData.Type.freeze) > 0)
-            if (Random.value <= Actual.resistances.freeze) return false;
+            if (Random.value <= Actual.resistances.freeze)
+                return false;
 
         // If the debuff is a debuff, we check for debuff resistance.
         if ((data.type & BuffData.Type.debuff) > 0)
-            if (Random.value <= Actual.resistances.debuff) return false;
-        
+            if (Random.value <= Actual.resistances.debuff)
+                return false;
+
         return base.ApplyBuff(data, variant, durationMultiplier);
     }
 
@@ -147,14 +180,22 @@ public class EnemyStats : EntityStats
         // Create a variable to store all the cumulative multiplier values.
         Stats multiplier = new Stats()
         {
-            maxHealth = 1f, moveSpeed = 1f, damage = 1f, knockbackMultiplier = 1,
-            resistances = new Resistances { freeze = 1f, debuff = 1f, kill = 1f }
+            maxHealth = 1f,
+            moveSpeed = 1f,
+            damage = 1f,
+            knockbackMultiplier = 1,
+            resistances = new Resistances
+            {
+                freeze = 1f,
+                debuff = 1f,
+                kill = 1f,
+            },
         };
-        
+
         foreach (Buff b in activeBuffs)
         {
             BuffData.Stats bd = b.GetData();
-            switch(bd.modifierType)
+            switch (bd.modifierType)
             {
                 case BuffData.ModifierType.additive:
                     actualStats += bd.enemyModifier;
@@ -198,9 +239,15 @@ public class EnemyStats : EntityStats
             Kill();
         }
     }
-    // This function always need at least 2 values, the amount of damage dealt <dmg>, as well as where the damage is coming from, 
+
+    // This function always need at least 2 values, the amount of damage dealt <dmg>, as well as where the damage is coming from,
     // which is passed as <sourcePosition>. The <sourcePosition> is necessary because it is used to calculate the direction of the knockback.
-    public void TakeDamage(float dmg, Vector2 sourcePosition, float knockbackForce = 5f, float knockbackDuration = 0.2f)
+    public void TakeDamage(
+        float dmg,
+        Vector2 sourcePosition,
+        float knockbackForce = 5f,
+        float knockbackDuration = 0.2f
+    )
     {
         TakeDamage(dmg);
 
@@ -218,7 +265,8 @@ public class EnemyStats : EntityStats
         if (health < actualStats.maxHealth)
         {
             health += amount;
-            if (health > actualStats.maxHealth) health = actualStats.maxHealth;
+            if (health > actualStats.maxHealth)
+                health = actualStats.maxHealth;
         }
     }
 
@@ -235,25 +283,38 @@ public class EnemyStats : EntityStats
         // Enable drops if the enemy is killed,
         // since drops are disabled by default.
         DropRateManager drops = GetComponent<DropRateManager>();
-        if (drops) drops.active = true;
+        if (drops)
+            drops.active = true;
 
         StartCoroutine(KillFade());
     }
 
     IEnumerator KillFade()
     {
-        // Waits for a single frame
         WaitForEndOfFrame w = new WaitForEndOfFrame();
-        float t = 0, origAlpha = sprite.color.a;
+        float t = 0f;
 
-        // This is a loop that fires every frame
+        // Save the original alpha for each sprite
+        float[] originalAlpha = new float[sprites.Length];
+
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            originalAlpha[i] = sprites[i].color.a;
+        }
+
         while (t < deathFadeTime)
         {
             yield return w;
             t += Time.deltaTime;
 
-            // Set the colour for this frame
-            sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, (1 - t / deathFadeTime) * origAlpha);
+            float alpha = 1f - (t / deathFadeTime);
+
+            for (int i = 0; i < sprites.Length; i++)
+            {
+                Color c = sprites[i].color;
+                c.a = originalAlpha[i] * alpha;
+                sprites[i].color = c;
+            }
         }
 
         Destroy(gameObject);
@@ -261,14 +322,15 @@ public class EnemyStats : EntityStats
 
     private void OnCollisionStay2D(Collision2D col)
     {
-        if (Mathf.Approximately(Actual.damage, 0)) return;
+        if (Mathf.Approximately(Actual.damage, 0))
+            return;
 
         // Check for whether there is a PlayerStats object we can damage.
         if (col.collider.TryGetComponent(out PlayerStats p))
         {
             // If there is, damage the player.
             p.TakeDamage(Actual.damage);
-            foreach(BuffInfo b in attackEffects)
+            foreach (BuffInfo b in attackEffects)
                 p.ApplyBuff(b);
         }
     }

@@ -18,7 +18,7 @@ MonoBehaviour:
   behaviour: ProjectileWeapon
   baseStats:
     name: Freeze Spell
-    description: Freezes enemy, stop thier movement
+    description: Freezes enemy, stop their movement
     projectilePrefab: {fileID: 8664794129265617994, guid: 6b06c922932fc704fb22e789a38f541b, type: 3}
     auraPrefab: {fileID: 0}
     hitEffect: {fileID: 0}

@@ -1,9 +1,9 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 [RequireComponent(typeof(LayoutGroup))]
 public class UIInventoryIconsDisplay : MonoBehaviour
@@ -18,7 +18,9 @@ public class UIInventoryIconsDisplay : MonoBehaviour
     [Header("Paths")]
     public string iconPath;
     public string levelTextPath;
-    [HideInInspector] public string targetedItemList;
+
+    [HideInInspector]
+    public string targetedItemList;
 
     void Reset()
     {
@@ -33,7 +35,8 @@ public class UIInventoryIconsDisplay : MonoBehaviour
 
     public void Refresh()
     {
-        if (!inventory) Debug.LogWarning("No inventory attached to the UI icon display.");
+        if (!inventory)
+            Debug.LogWarning("No inventory attached to the UI icon display.");
 
         // Figure out which inventory I want.
         Type t = typeof(PlayerInventory);
@@ -53,13 +56,14 @@ public class UIInventoryIconsDisplay : MonoBehaviour
         for (int i = 0; i < items.Count; i++)
         {
             // Check if we have enough slots for the item.
-            // otherwise let's print a warning so that our users set this component up properly. 
+            // otherwise let's print a warning so that our users set this component up properly.
             if (i >= slots.Length)
             {
                 Debug.LogWarning(
                     string.Format(
                         "You have {0} inventory slots, but only {1} slots on the UI.",
-                        items.Count, slots.Length
+                        items.Count,
+                        slots.Length
                     )
                 );
                 break;
@@ -74,12 +78,14 @@ public class UIInventoryIconsDisplay : MonoBehaviour
                 Image icon = iconObj.GetComponentInChildren<Image>();
 
                 // If the item doesn't exist, make the item transparent.
-                if (!item) icon.color = new Color(1, 1, 1, 0);
+                if (!item)
+                    icon.color = new Color(1, 1, 1, 0);
                 else
                 {
                     // Otherwise make it visible and update the icon
                     icon.color = new Color(1, 1, 1, 1);
-                    if (icon) icon.sprite = item.data.icon;
+                    if (icon)
+                        icon.sprite = item.data.icon;
                 }
             }
 
@@ -92,8 +98,10 @@ public class UIInventoryIconsDisplay : MonoBehaviour
 
                 if (levelTxt)
                 {
-                    if (!item || !showLevels) levelTxt.text = "";
-                    else levelTxt.text = item.currentLevel.ToString();
+                    if (!item || !showLevels)
+                        levelTxt.text = "";
+                    else
+                        levelTxt.text = item.currentLevel.ToString();
                 }
             }
         }

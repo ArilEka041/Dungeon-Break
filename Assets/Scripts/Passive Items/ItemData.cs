@@ -13,10 +13,22 @@ public abstract class ItemData : ScriptableObject
     public struct Evolution
     {
         public string name;
-        public enum Condition { auto, tresureChest }
+
+        public enum Condition
+        {
+            auto,
+            tresureChest,
+        }
+
         public Condition condition;
 
-        [System.Flags] public enum Consumption { passives = 1, weapons = 2}
+        [System.Flags]
+        public enum Consumption
+        {
+            passives = 1,
+            weapons = 2,
+        }
+
         public Consumption consumes;
 
         public int evolutionLevel;

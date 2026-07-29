@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5c54a2cdd04ab124094bc300cf583f6f, type: 3}
   m_Name: Empty Tome
   m_EditorClassIdentifier: Assembly-CSharp::PassiveData
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 28ee3e1483a23e04fa73b912de998abd, type: 3}
   maxLevel: 5
   evolutionData: []
   baseStats:

@@ -56,6 +56,18 @@ TagManager:
   - name: Characters
     uniqueID: 1149833531
     locked: 0
+  - name: Characters Legs
+    uniqueID: 1292392285
+    locked: 0
+  - name: Characters Body
+    uniqueID: 1653145725
+    locked: 0
+  - name: Characters Arms
+    uniqueID: 2789082813
+    locked: 0
+  - name: Characters Head
+    uniqueID: 1261214323
+    locked: 0
   - name: Midground
     uniqueID: 1276298993
     locked: 0

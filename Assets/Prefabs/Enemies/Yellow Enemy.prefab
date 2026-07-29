@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   sortingActive: 1
-  minimumDistance: 0.2
+  minimumDistance: 0.5
   outOfFrameAction: 1
   knockbackVariance: 2
 --- !u!114 &3076648817275640225
@@ -142,7 +142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   baseStats:
     maxHealth: 10
-    moveSpeed: 1
+    moveSpeed: 0.9
     damage: 5
     knockbackMultiplier: 1
     resistances:

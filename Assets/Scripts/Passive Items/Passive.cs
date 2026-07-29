@@ -6,7 +6,8 @@ using UnityEngine;
 /// </summary>
 public class Passive : Item
 {
-    [SerializeField] CharacterData.Stats currentBoosts;
+    [SerializeField]
+    CharacterData.Stats currentBoosts;
 
     [System.Serializable]
     public class Modifier : LevelData
@@ -35,7 +36,14 @@ public class Passive : Item
         // Prevent level up if we are already at max level.
         if (!CanLevelUp())
         {
-            Debug.LogWarning(string.Format("Cannot level up {0} to level {1}, max level of {2} already reached.", name, currentLevel, data.maxLevel));
+            Debug.LogWarning(
+                string.Format(
+                    "Cannot level up {0} to level {1}, max level of {2} already reached.",
+                    name,
+                    currentLevel,
+                    data.maxLevel
+                )
+            );
             return false;
         }
 

@@ -1,9 +1,9 @@
-using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
         Paused,
         GameOver,
         LevelUp,
-        TreasureChest
+        TreasureChest,
     }
 
     // Store the current state of the game
@@ -68,15 +68,25 @@ public class GameManager : MonoBehaviour
     PlayerStats[] players; // Track all players
 
     // Getters for parity with older scripts.
-    public bool isGameOver { get { return currentState == GameState.GameOver; } }
-    public bool choosingUpgrade { get { return currentState == GameState.LevelUp; } }
+    public bool isGameOver
+    {
+        get { return currentState == GameState.GameOver; }
+    }
+    public bool choosingUpgrade
+    {
+        get { return currentState == GameState.LevelUp; }
+    }
 
-    public float GetElapsedTime() { return stopwatchTime; }
+    public float GetElapsedTime()
+    {
+        return stopwatchTime;
+    }
 
     // Sums up the curse stat of all players and returns the value.
     public static float GetCumulativeCurse()
     {
-        if (!instance) return 1;
+        if (!instance)
+            return 1;
 
         float totalCurse = 0;
         foreach (PlayerStats p in instance.players)
@@ -89,7 +99,8 @@ public class GameManager : MonoBehaviour
     // Sum up the levels of all players and returns the value.
     public static int GetCumulativeLevels()
     {
-        if (!instance) return 1;
+        if (!instance)
+            return 1;
 
         int totalLevel = 0;
         foreach (PlayerStats p in instance.players)
@@ -150,7 +161,12 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    IEnumerator GenerateFloatingTextCoroutine(string text, Transform target, float duration = 1f, float speed = 50f)
+    IEnumerator GenerateFloatingTextCoroutine(
+        string text,
+        Transform target,
+        float duration = 1f,
+        float speed = 50f
+    )
     {
         GameObject textObj = new GameObject("Damage Floating Text");
         RectTransform rect = textObj.AddComponent<RectTransform>();
@@ -159,7 +175,8 @@ public class GameManager : MonoBehaviour
         tmPro.horizontalAlignment = HorizontalAlignmentOptions.Center;
         tmPro.verticalAlignment = VerticalAlignmentOptions.Middle;
         tmPro.fontSize = textFontSize;
-        if (textFont) tmPro.font = textFont;
+        if (textFont)
+            tmPro.font = textFont;
         rect.position = referenceCamera.WorldToScreenPoint(target.position);
 
         // Makes sure this is destroyed after the duration finishes.
@@ -177,7 +194,8 @@ public class GameManager : MonoBehaviour
         while (t < duration)
         {
             // if rect object is missing for whatever reason, terminate this loop.
-            if (!rect) break;
+            if (!rect)
+                break;
             // Fade the text to the right alpha value.
             tmPro.color = new Color(tmPro.color.r, tmPro.color.g, tmPro.color.b, 1 - t / duration);
 
@@ -187,7 +205,9 @@ public class GameManager : MonoBehaviour
 
             // Pan the text upwards
             yOffset += speed * Time.deltaTime;
-            rect.position = referenceCamera.WorldToScreenPoint(lastKnownPosition + Vector3.up * yOffset);
+            rect.position = referenceCamera.WorldToScreenPoint(
+                lastKnownPosition + Vector3.up * yOffset
+            );
 
             // Wait for a frame and update the time
             yield return w;
@@ -195,17 +215,26 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public static void GenerateFloatingText(string text, Transform target, float duration = 1f, float speed = 1f)
+    public static void GenerateFloatingText(
+        string text,
+        Transform target,
+        float duration = 1f,
+        float speed = 1f
+    )
     {
         // If the canvas is not set, end the function so we don't
         // generate any floating text
-        if (!instance.damageTextCanvas) return;
+        if (!instance.damageTextCanvas)
+            return;
 
         // FInd a relevant camera that we can use to convert the world
         // position to a screen text.
-        if (!instance.referenceCamera) instance.referenceCamera = Camera.main;
+        if (!instance.referenceCamera)
+            instance.referenceCamera = Camera.main;
 
-        instance.StartCoroutine(instance.GenerateFloatingTextCoroutine(text, target, duration, speed));
+        instance.StartCoroutine(
+            instance.GenerateFloatingTextCoroutine(text, target, duration, speed)
+        );
     }
 
     // Define methods to change game states
@@ -267,7 +296,7 @@ public class GameManager : MonoBehaviour
 
         //set the game over variables here
         ChangeState(GameState.GameOver);
-        Time.timeScale = 0f; //stop the game entirely 
+        Time.timeScale = 0f; //stop the game entirely
         DisplayResults();
 
         // Save all the coins of all the players to the save file.
@@ -277,9 +306,9 @@ public class GameManager : MonoBehaviour
         }
 
         // Add all players' coins to their save file, since the game has ended.
-        foreach(PlayerStats p in players)
+        foreach (PlayerStats p in players)
         {
-            if(p.TryGetComponent(out PlayerCollector c))
+            if (p.TryGetComponent(out PlayerCollector c))
             {
                 c.SaveCoinsToStash();
             }
@@ -305,24 +334,26 @@ public class GameManager : MonoBehaviour
     public Vector2 GetRandomPlayerLocation()
     {
         int chosenPlayer = Random.Range(0, players.Length);
-        return new Vector2(players[chosenPlayer].transform.position.x, players[chosenPlayer].transform.position.y);
+        return new Vector2(
+            players[chosenPlayer].transform.position.x,
+            players[chosenPlayer].transform.position.y
+        );
     }
+
     void UpdateStopwatch()
     {
         stopwatchTime += Time.deltaTime * ClockSpeed;
 
         UpdateStopwatchhDisplay();
 
-        if (stopwatchTime >= timeLimit)
+        if (!levelEnded && stopwatchTime >= timeLimit)
         {
             levelEnded = true;
 
-            // Set the enemy/event spawner GameObject inactive to stop enemies from spawning and kill the remaining enemies onscreen.
             FindAnyObjectByType<SpawnManager>().gameObject.SetActive(false);
             foreach (EnemyStats e in FindObjectsByType<EnemyStats>(FindObjectsSortMode.None))
                 e.SendMessage("Kill");
 
-            // Spawn the Reaper off-camera
             Vector2 reaperOffset = Random.insideUnitCircle * 50f;
             Vector2 spawnPosition = GetRandomPlayerLocation() + reaperOffset;
             Instantiate(reaperPrefab, spawnPosition, Quaternion.identity);
@@ -343,7 +374,8 @@ public class GameManager : MonoBehaviour
         ChangeState(GameState.LevelUp);
 
         // if the level up screen it already active, record it
-        if (levelUpScreen.activeSelf) stackedLevelUps++;
+        if (levelUpScreen.activeSelf)
+            stackedLevelUps++;
         else
         {
             levelUpScreen.SetActive(true);

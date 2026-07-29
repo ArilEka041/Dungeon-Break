@@ -12,13 +12,22 @@ public abstract class Weapon : Item
         [Header("Visuals")]
         public Projectile projectilePrefab; // if attached, a projectile will spawn every time the weapon cools down.
         public Aura auraPrefab; // if attached. an aura will spawn around the player when the weapon is equipped.
-        public ParticleSystem hitEffect, procEffect;
+        public ParticleSystem hitEffect,
+            procEffect;
         public Rect spawnVariance;
 
         [Header("Values")]
         public float lifespan; // if 0, the weapon lasts forever.
-        public float damage, damageVariance, area, speed, cooldown, projectileInterval, knockback;
-        public int number, piercing, maxInstances;
+        public float damage,
+            damageVariance,
+            area,
+            speed,
+            cooldown,
+            projectileInterval,
+            knockback;
+        public int number,
+            piercing,
+            maxInstances;
 
         public EntityStats.BuffInfo[] appliedBuffs;
 
@@ -44,7 +53,10 @@ public abstract class Weapon : Item
             result.knockback = s1.knockback + s2.knockback;
             result.number = s1.number + s2.number;
             result.piercing = s1.piercing + s2.piercing;
-            result.appliedBuffs = s2.appliedBuffs == null || s2.appliedBuffs.Length <= 0 ? s1.appliedBuffs : s2.appliedBuffs;
+            result.appliedBuffs =
+                s2.appliedBuffs == null || s2.appliedBuffs.Length <= 0
+                    ? s1.appliedBuffs
+                    : s2.appliedBuffs;
             return result;
         }
 
@@ -54,7 +66,7 @@ public abstract class Weapon : Item
             return damage + Random.Range(0, damageVariance);
         }
     }
-    
+
     protected Stats currentStats;
     protected float currentCooldown;
     protected PlayerMovement movement; // Refrence to all player's movement.
@@ -87,7 +99,14 @@ public abstract class Weapon : Item
         // Prevent level up if we are already at max level.
         if (!CanLevelUp())
         {
-            Debug.LogWarning(string.Format("Cannot level up {0} to level {1}, max level of {2} already reached.", name, currentLevel, data.maxLevel));
+            Debug.LogWarning(
+                string.Format(
+                    "Cannot level up {0} to level {1}, max level of {2} already reached.",
+                    name,
+                    currentLevel,
+                    data.maxLevel
+                )
+            );
             return false;
         }
 
@@ -99,8 +118,9 @@ public abstract class Weapon : Item
     // Lets us check whether this weapon can attack at this current moment.
     public virtual bool CanAttack()
     {
-        if (Mathf.Approximately(owner.Stats.might, 0)) return false;
-        
+        if (Mathf.Approximately(owner.Stats.might, 0))
+            return false;
+
         return currentCooldown <= 0;
     }
 
@@ -130,6 +150,7 @@ public abstract class Weapon : Item
     {
         return currentStats.area + owner.Stats.area;
     }
+
     // For retrieving the weapon's stats.
 
     public virtual Stats GetStats()
@@ -143,7 +164,8 @@ public abstract class Weapon : Item
     {
         // When strict is enabled and the cooldown is not yet finished,
         // do not refresh the cooldown.
-        if (strict && currentCooldown > 0) return false;
+        if (strict && currentCooldown > 0)
+            return false;
 
         // Calculate the actual cooldown, factoring in the player's cooldown stat
         float actualCooldown = currentStats.cooldown * Owner.Stats.cooldown;

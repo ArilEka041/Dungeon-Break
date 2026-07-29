@@ -14,8 +14,9 @@ public class PassiveData : ItemData
 
     public override Item.LevelData GetLevelData(int level)
     {
-        if(level <= 1) return baseStats;
-        
+        if (level <= 1)
+            return baseStats;
+
         // Pick the stats from the next level.
         if (level - 2 < growth.Length)
         {
@@ -23,7 +24,12 @@ public class PassiveData : ItemData
         }
 
         // Return an empty value and a warning
-        Debug.LogWarning(string.Format("Passive item doesn't have its level up stats configured for level {0}!", level));
+        Debug.LogWarning(
+            string.Format(
+                "Passive item doesn't have its level up stats configured for level {0}!",
+                level
+            )
+        );
         return new Passive.Modifier();
     }
 }

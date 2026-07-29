@@ -7,10 +7,18 @@ public class SpawnManager : MonoBehaviour
 
     public WaveData[] data;
     public Camera referenceCamera;
-    [SerializeField] private int maxSpawnPerTick = 5;
 
+    [SerializeField]
+    private int maxSpawnPerTick = 5;
 
-    [Tooltip("If there are more than this number of enemies, stop spawning any more. For performance.")]
+    [Header("Spawn Settings")]
+    [Tooltip("Jarak minimum spawn dari player")]
+    [SerializeField]
+    private float minimumSpawnDistance = 12f;
+
+    [Tooltip(
+        "If there are more than this number of enemies, stop spawning any more. For performance."
+    )]
     public int maximumEnemyCount = 300;
     float spawnTimer; // Timer used to determine when to spawn the next group of enemy.
     float currentWaveDuration = 0f;
@@ -20,7 +28,10 @@ public class SpawnManager : MonoBehaviour
 
     void Start()
     {
-        if (instance) Debug.LogWarning("There is more than 1 Spawn Manager in the Scene! Please remove the extras.");
+        if (instance)
+            Debug.LogWarning(
+                "There is more than 1 Spawn Manager in the Scene! Please remove the extras."
+            );
         instance = this;
     }
 
@@ -62,8 +73,10 @@ public class SpawnManager : MonoBehaviour
             int spawned = 0;
             foreach (GameObject prefab in spawns)
             {
-                if (!CanSpawn()) break;
-                if (spawned >= maxSpawnPerTick) break;
+                if (!CanSpawn())
+                    break;
+                if (spawned >= maxSpawnPerTick)
+                    break;
 
                 Instantiate(prefab, GeneratePosition(), Quaternion.identity);
                 currentWaveSpawnCount++;
@@ -85,21 +98,26 @@ public class SpawnManager : MonoBehaviour
     public bool CanSpawn()
     {
         // Don't spawn anymore if we exceed the max limit.
-        if (HasExceedMaxEnemies()) return false;
+        if (HasExceedMaxEnemies())
+            return false;
 
         // Don't spawn if we exceed the max spawns for the wave.
-        if (instance.currentWaveSpawnCount > instance.data[instance.currentWaveIndex].totalSpawns) return false;
+        if (instance.currentWaveSpawnCount > instance.data[instance.currentWaveIndex].totalSpawns)
+            return false;
 
         // Don't spawn if we exceed the wave's duration.
-        if (instance.currentWaveDuration > instance.data[instance.currentWaveIndex].duration) return false;
+        if (instance.currentWaveDuration > instance.data[instance.currentWaveIndex].duration)
+            return false;
         return true;
     }
 
     // Allow other scripts to check if we have exceed the maximum number of enemies.
     public static bool HasExceedMaxEnemies()
     {
-        if (!instance) return false; // If there is no spawn manager, don;t limit max enemies.
-        if (EnemyStats.count > instance.maximumEnemyCount) return true;
+        if (!instance)
+            return false; // If there is no spawn manager, don;t limit max enemies.
+        if (EnemyStats.count > instance.maximumEnemyCount)
+            return true;
         return false;
     }
 
@@ -111,7 +129,8 @@ public class SpawnManager : MonoBehaviour
         // If current wave duration is not greater than wave duration, do not exit yet.
         if ((currentWave.exitConditions & WaveData.ExitConditions.waveDuration) > 0)
         {
-            if (currentWaveSpawnCount < currentWave.totalSpawns) return false;
+            if (currentWaveSpawnCount < currentWave.totalSpawns)
+                return false;
         }
 
         // Otherwise, if kill all is checked, we have to make sure there are no more nemies first.
@@ -129,26 +148,57 @@ public class SpawnManager : MonoBehaviour
     // Creates a new location where we can place the enemy at.
     public static Vector3 GeneratePosition()
     {
-        if (!instance.referenceCamera) instance.referenceCamera = Camera.main;
+        if (!instance.referenceCamera)
+            instance.referenceCamera = Camera.main;
 
         if (!instance.referenceCamera.orthographic)
             Debug.LogWarning("The reference camera is not orthographic!");
 
-        float x = Random.Range(0f, 1f), y = Random.Range(0f, 1f);
+        Vector3 position = Vector3.zero;
+
+        const int maxAttempts = 20;
+
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            position = GeneratePositionInternal();
+
+            if (
+                Vector2.Distance(position, PlayerMovement.instance.transform.position)
+                >= instance.minimumSpawnDistance
+            )
+            {
+                break;
+            }
+        }
+
+        return position;
+    }
+
+    private static Vector3 GeneratePositionInternal()
+    {
+        Camera cam = instance.referenceCamera;
+
+        float x = Random.Range(0f, 1f);
+        float y = Random.Range(0f, 1f);
 
         Vector3 position;
+
         switch (Random.Range(0, 2))
         {
             case 0:
             default:
-                position = instance.referenceCamera.ViewportToWorldPoint(new Vector3(Mathf.Round(x), y));
+                position = cam.ViewportToWorldPoint(
+                    new Vector3(Mathf.Round(x), y, cam.nearClipPlane)
+                );
                 break;
+
             case 1:
-                position = instance.referenceCamera.ViewportToWorldPoint(new Vector3(x, Mathf.Round(y)));
+                position = cam.ViewportToWorldPoint(
+                    new Vector3(x, Mathf.Round(y), cam.nearClipPlane)
+                );
                 break;
         }
 
-        // Force Z to 0 so URP renders them correctly
         position.z = 0f;
         return position;
     }
@@ -160,8 +210,10 @@ public class SpawnManager : MonoBehaviour
         Camera c = instance && instance.referenceCamera ? instance.referenceCamera : Camera.main;
 
         Vector2 viewport = c.WorldToViewportPoint(checkedObject.position);
-        if (viewport.x < 0f || viewport.x > 1f) return false;
-        if (viewport.y < 0f || viewport.y > 1f) return false;
+        if (viewport.x < 0f || viewport.x > 1f)
+            return false;
+        if (viewport.y < 0f || viewport.y > 1f)
+            return false;
         return true;
     }
 }

@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 830a0f7bec570ca4cbf74dc78503848f, type: 3}
+  m_Name: Advance Predator Magic Missile
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  icon: {fileID: 3930423849678603485, guid: 2773c8b939ec2ba4ca50abb75e67ebbb, type: 3}
+  maxLevel: 5
+  evolutionData: []
+  behaviour: ProjectileWeapon
+  baseStats:
+    name: Advance Predator Magic Missile
+    description: Magic Missile that seek enemy
+    projectilePrefab: {fileID: 8664794129265617994, guid: fae8d40550ed53c469cc8dd0a5270c27, type: 3}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 1360901416966606834, guid: a1f30ae0b01a8b04a8835329754428da, type: 3}
+    procEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 3
+    damage: 25
+    damageVariance: 3
+    area: 1
+    speed: 10
+    cooldown: 0.8
+    projectileInterval: 0.1
+    knockback: 0.5
+    number: 4
+    piercing: 3
+    maxInstances: 0
+    appliedBuffs: []
+  linearGrowth:
+  - name: Advance Predator Magic Missile Lv 2
+    description: Damage up by 7
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    procEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 7
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstances: 0
+    appliedBuffs: []
+  - name: Advance Predator Magic Missile Lv 3
+    description: Cooldown reduced by 0.2 seconds
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    procEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 0
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: -0.2
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstances: 0
+    appliedBuffs: []
+  - name: Advance Predator Magic Missile Lv 4
+    description: Damage up by 10
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    procEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 10
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: 0
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstances: 0
+    appliedBuffs: []
+  - name: Advance Predator Magic Missile Lv 5
+    description: Cooldown reduced by 0.2 seconds
+    projectilePrefab: {fileID: 0}
+    auraPrefab: {fileID: 0}
+    hitEffect: {fileID: 0}
+    procEffect: {fileID: 0}
+    spawnVariance:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    lifespan: 0
+    damage: 10
+    damageVariance: 0
+    area: 0
+    speed: 0
+    cooldown: -0.2
+    projectileInterval: 0
+    knockback: 0
+    number: 0
+    piercing: 0
+    maxInstances: 0
+    appliedBuffs: []
+  randomGrowth: []

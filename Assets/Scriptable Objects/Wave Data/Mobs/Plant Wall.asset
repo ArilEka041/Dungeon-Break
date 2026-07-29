@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Plant Wall
   m_EditorClassIdentifier: Assembly-CSharp::RingEventData
   possibleSpawnPrefabs:
-  - {fileID: 3884820632873472414, guid: 393f5c1b402cce94d9a3a2dc6b49d4ce, type: 3}
+  - {fileID: 704030251714906973, guid: eab537b1d31ea1843a8ef6a164c2b034, type: 3}
   spawnInterval: {x: 2, y: 3}
-  spawnsPerTick: {x: 40, y: 50}
+  spawnsPerTick: {x: 60, y: 80}
   duration: 1
   probability: 0.5
   luckFactor: 1
@@ -23,4 +23,4 @@ MonoBehaviour:
   spawnEffectPrefab: {fileID: 0}
   scale: {x: 1, y: 1}
   spawnRadius: 10
-  lifespan: 15
+  lifespan: 20
