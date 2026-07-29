@@ -1,11 +1,11 @@
-using UnityEngine;
-using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine.UI;
-using System.Text.RegularExpressions;
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UILevelSelector : MonoBehaviour
 {
@@ -29,7 +29,8 @@ public class UILevelSelector : MonoBehaviour
 
     // Whemever a globalBuff is applies, we will check whether the buff has any effect on the player
     // or enemies and record the here. If there isn;t, we don' apply the buff to save overhead.
-    public static bool globalBuffAffectsPlayer = false, globalBuffAffectsEnemies = false;
+    public static bool globalBuffAffectsPlayer = false,
+        globalBuffAffectsEnemies = false;
 
     // This is the regex which is used to identify which maps are level maps.
     public const string MAP_NAME_FORMAT = "^(level .*?) ?- ?(.*)$";
@@ -37,45 +38,74 @@ public class UILevelSelector : MonoBehaviour
     [System.Serializable]
     public class SceneData
     {
-        public SceneAsset scene;
+#if UNITY_EDITOR
+        public UnityEditor.SceneAsset scene;
+#endif
+
+        [HideInInspector]
+        public string sceneName;
 
         [Header("UI Display")]
         public string displayName;
         public string label;
-        [TextArea] public string description;
+
+        [TextArea]
+        public string description;
         public Sprite icon;
 
         [Header("Modifiers")]
         public CharacterData.Stats playerModifier;
         public EnemyStats.Stats enemyModifier;
-        [Min(-1)] public float timeLimit = 0f, clockSpeed = 1f;
-        [TextArea] public string extraNotes = "--";
+
+        [Min(-1)]
+        public float timeLimit = 0f,
+            clockSpeed = 1f;
+
+        [TextArea]
+        public string extraNotes = "--";
     }
 
-    public static SceneAsset[] GetAllMaps()
-    {
-        List<SceneAsset> maps = new List<SceneAsset>();
-
-        // Populate the list with all Scenes starting with "Level -" (Editor only).
 #if UNITY_EDITOR
+    private void OnValidate()
+    {
+        foreach (var level in levels)
+        {
+            if (level.scene != null)
+            {
+                level.sceneName = level.scene.name;
+            }
+        }
+    }
+#endif
+
+#if UNITY_EDITOR
+    public static UnityEditor.SceneAsset[] GetAllMaps()
+    {
+        List<UnityEditor.SceneAsset> maps = new List<UnityEditor.SceneAsset>();
+
         string[] allAssetPaths = AssetDatabase.GetAllAssetPaths();
         foreach (string assetPath in allAssetPaths)
         {
             if (assetPath.EndsWith(".unity"))
             {
-                SceneAsset map = AssetDatabase.LoadAssetAtPath<SceneAsset>(assetPath);
-                if (map != null && Regex.IsMatch(map.name, MAP_NAME_FORMAT, RegexOptions.IgnoreCase))
+                UnityEditor.SceneAsset map = AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(
+                    assetPath
+                );
+
+                if (
+                    map != null
+                    && Regex.IsMatch(map.name, MAP_NAME_FORMAT, RegexOptions.IgnoreCase)
+                )
                 {
                     maps.Add(map);
                 }
             }
         }
-#else
-        Debug.LogWarning("This function cannot be called on builds.");
-#endif
+
         maps.Reverse();
         return maps.ToArray();
     }
+#endif
 
     // For normal scene changes.
     public void SceneChange(string name)
@@ -89,7 +119,7 @@ public class UILevelSelector : MonoBehaviour
     {
         if (selectedLevel >= 0)
         {
-            SceneManager.LoadScene(levels[selectedLevel].scene.name);
+            SceneManager.LoadScene(levels[selectedLevel].sceneName);
             currentLevel = levels[selectedLevel];
             selectedLevel = -1;
             Time.timeScale = 1f;
@@ -107,8 +137,10 @@ public class UILevelSelector : MonoBehaviour
         selectedLevel = sceneIndex;
         statsUI.UpdateFields();
         globalBuff = GenerateGlobalBuffData();
-        globalBuffAffectsPlayer = globalBuff && IsModifierEmpty(globalBuff.variations[0].playerModifier);
-        globalBuffAffectsEnemies = globalBuff && IsModifierEmpty(globalBuff.variations[0].enemyModifier);
+        globalBuffAffectsPlayer =
+            globalBuff && IsModifierEmpty(globalBuff.variations[0].playerModifier);
+        globalBuffAffectsEnemies =
+            globalBuff && IsModifierEmpty(globalBuff.variations[0].enemyModifier);
     }
 
     // Generate a BuffData object to wrap around the playerModifier and enemyModifier variables.
@@ -132,8 +164,10 @@ public class UILevelSelector : MonoBehaviour
         foreach (FieldInfo f in fields)
         {
             object val = f.GetValue(obj);
-            if (val is int) sum = +(int)val;
-            else if (val is float) sum += (float)val;
+            if (val is int)
+                sum = +(int)val;
+            else if (val is float)
+                sum += (float)val;
         }
 
         return Mathf.Approximately(sum, 0);

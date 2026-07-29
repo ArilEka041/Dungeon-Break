@@ -4,21 +4,31 @@ using UnityEngine;
 public class WaveData : SpawnData
 {
     [Header("Wave Data")]
-
-    [Tooltip("If there are less than this number of enemies, we will keep spawning until we get there.")]
-    [Min(0)] public int startingCount = 0;
+    [Tooltip(
+        "If there are less than this number of enemies, we will keep spawning until we get there."
+    )]
+    [Min(0)]
+    public int startingCount = 0;
 
     [Tooltip("How many enemies can this wave spawn at maximum?")]
-    [Min(1)] public uint totalSpawns = uint.MaxValue;
+    [Min(1)]
+    public uint totalSpawns = uint.MaxValue;
 
-    [System.Flags] public enum ExitConditions { waveDuration = 1, reachedTotalSpawns = 2}
+    [System.Flags]
+    public enum ExitConditions
+    {
+        waveDuration = 1,
+        reachedTotalSpawns = 2,
+    }
+
     [Tooltip("Set the thiungs that can trigger the end of this wave")]
     public ExitConditions exitConditions = (ExitConditions)1;
 
     [Tooltip("All enemies must be dead for the wave to advance.")]
     public bool mustKillAll = false;
 
-    [HideInInspector] public uint spawnCount; // The number of enemies already spawned in this wave
+    [HideInInspector]
+    public uint spawnCount; // The number of enemies already spawned in this wave
 
     // Returns an array of prefabs that this wave can spawn.
     // Takes an optional parameter of how many enemies are on the screen at the moment.
@@ -30,9 +40,9 @@ public class WaveData : SpawnData
         // If we have less than <minimumEnemies> on the screen, we will
         // set the count to be equals to the number of enemies to spawn to
         // populate the screen until it has <minimumEnemies> within.
-        if (totalEnemies + count  < startingCount)
+        if (totalEnemies + count < startingCount)
             count = startingCount - totalEnemies;
-        
+
         // Generate the result.
         GameObject[] result = new GameObject[count];
         for (int i = 0; i < count; i++)

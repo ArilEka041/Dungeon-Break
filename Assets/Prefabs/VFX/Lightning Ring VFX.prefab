@@ -1545,10 +1545,10 @@ ParticleSystem:
     uvChannelMask: -1
     rowMode: 1
     sprites:
-    - sprite: {fileID: -7072853747147054207, guid: bdb9ceb42550fe441ae1f97993657ee6, type: 3}
-    - sprite: {fileID: 275301191, guid: bdb9ceb42550fe441ae1f97993657ee6, type: 3}
-    - sprite: {fileID: -1855092764, guid: bdb9ceb42550fe441ae1f97993657ee6, type: 3}
-    - sprite: {fileID: -120079454, guid: bdb9ceb42550fe441ae1f97993657ee6, type: 3}
+    - sprite: {fileID: 8925960024990037819, guid: e77359de2e0ecdc4cb8705da1a77ad3a, type: 3}
+    - sprite: {fileID: -3206192255985914346, guid: e77359de2e0ecdc4cb8705da1a77ad3a, type: 3}
+    - sprite: {fileID: 5752377167660950753, guid: e77359de2e0ecdc4cb8705da1a77ad3a, type: 3}
+    - sprite: {fileID: 2092407134843787653, guid: e77359de2e0ecdc4cb8705da1a77ad3a, type: 3}
     flipU: 0
     flipV: 0
   VelocityModule:
@@ -4819,7 +4819,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &8516375357233632915
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4863,8 +4863,9 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -333318639
-  m_SortingLayer: 3
+  m_SortingLayer: 10
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4896,7 +4897,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!1 &5576688251521823027
 GameObject:
   m_ObjectHideFlags: 0
@@ -9713,7 +9713,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &2496217152581472468
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9737,7 +9737,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: ef90a72a503c96e498bd94c503d1993a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -9757,8 +9757,9 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -333318639
-  m_SortingLayer: 3
+  m_SortingLayer: 10
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9790,7 +9791,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!1 &8610803395380443262
 GameObject:
   m_ObjectHideFlags: 0
@@ -14617,7 +14617,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &1117720298520041483
 ParticleSystemRenderer:
-  serializedVersion: 6
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -14661,8 +14661,9 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -333318639
-  m_SortingLayer: 3
+  m_SortingLayer: 10
   m_SortingOrder: 100
+  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -14694,7 +14695,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
-  m_MaskInteraction: 0
 --- !u!82 &5886257605484132112
 AudioSource:
   m_ObjectHideFlags: 0

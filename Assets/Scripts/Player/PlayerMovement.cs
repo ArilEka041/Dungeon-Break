@@ -5,16 +5,35 @@ public class PlayerMovement : Sortable
 {
     public const float DEFAULT_MOVESPEED = 2f;
 
-    [HideInInspector] public float moveH, moveV;
-    [HideInInspector] public Vector2 moveDir;
-    [HideInInspector] public Vector2 lastMovedVector;
-    [HideInInspector] public float lastHorizontalVector;
-    [HideInInspector] public float lastVerticalVector;
-    [HideInInspector] public bool isMoving;
+    [HideInInspector]
+    public float moveH,
+        moveV;
+
+    [HideInInspector]
+    public Vector2 moveDir;
+
+    [HideInInspector]
+    public Vector2 lastMovedVector;
+
+    [HideInInspector]
+    public float lastHorizontalVector;
+
+    [HideInInspector]
+    public float lastVerticalVector;
+
+    [HideInInspector]
+    public bool isMoving;
 
     Rigidbody2D rb;
     PlayerStats player;
     PlayerAnimation playerAnim;
+
+    public static PlayerMovement instance;
+
+    private void Awake()
+    {
+        instance = this;
+    }
 
     protected override void Start()
     {
@@ -45,18 +64,40 @@ public class PlayerMovement : Sortable
         }
 
         // New Input System
-        Vector2 rawInput = Keyboard.current != null ? new Vector2(
-            (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed ? 1f : 0f) +
-            (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed ? -1f : 0f),
-            (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed ? 1f : 0f) +
-            (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed ? -1f : 0f)
-        ) : Vector2.zero;
+        Vector2 rawInput =
+            Keyboard.current != null
+                ? new Vector2(
+                    (
+                        Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed
+                            ? 1f
+                            : 0f
+                    )
+                        + (
+                            Keyboard.current.aKey.isPressed
+                            || Keyboard.current.leftArrowKey.isPressed
+                                ? -1f
+                                : 0f
+                        ),
+                    (
+                        Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed
+                            ? 1f
+                            : 0f
+                    )
+                        + (
+                            Keyboard.current.sKey.isPressed
+                            || Keyboard.current.downArrowKey.isPressed
+                                ? -1f
+                                : 0f
+                        )
+                )
+                : Vector2.zero;
 
         // Also support gamepad
         if (Gamepad.current != null)
         {
             Vector2 stick = Gamepad.current.leftStick.ReadValue();
-            if (stick.magnitude > 0.1f) rawInput = stick;
+            if (stick.magnitude > 0.1f)
+                rawInput = stick;
         }
 
         moveH = rawInput.x;
@@ -82,7 +123,8 @@ public class PlayerMovement : Sortable
 
     void Move()
     {
-        if (GameManager.instance.isGameOver) return;
+        if (GameManager.instance.isGameOver)
+            return;
         rb.linearVelocity = moveDir * DEFAULT_MOVESPEED * player.Stats.moveSpeed;
     }
 }

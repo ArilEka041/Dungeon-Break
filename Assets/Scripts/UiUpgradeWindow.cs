@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 // We require a VerticalLayoutGroup on the GameObject this is
 // attached to, because it uses the component to make sure the
@@ -36,8 +36,8 @@ public class UIUpgradeWindow : MonoBehaviour
     // These are private variables that are used by the functions to track the status
     // of different things in the UpgradeWindow.
     RectTransform rectTransform; // The RectTransform of this element for easy reference.
-    float optionHeight;          // The default height of the upgradeOptionTemplate.
-    int activeOptions;           // Tracks the number of options that are active currently.
+    float optionHeight; // The default height of the upgradeOptionTemplate.
+    int activeOptions; // Tracks the number of options that are active currently.
 
     // This is a list of all the upgrade buttons on the window.
     List<RectTransform> upgradeOptions = new List<RectTransform>();
@@ -51,7 +51,12 @@ public class UIUpgradeWindow : MonoBehaviour
     // possible upgrades to show. It will select <pick> number of upgrades and show
     // them. Finally, if you specify a tooltip, then some text will appear at the bottom of
     // the window.
-    public void SetUpgrades(PlayerInventory inventory, List<ItemData> possibleUpgrades, int pick = 3, string tooltip = "")
+    public void SetUpgrades(
+        PlayerInventory inventory,
+        List<ItemData> possibleUpgrades,
+        int pick = 3,
+        string tooltip = ""
+    )
     {
         pick = Mathf.Min(maxOptions, pick);
 
@@ -127,14 +132,14 @@ public class UIUpgradeWindow : MonoBehaviour
                     }
                 }
 
-                //insert the icon of the item    
+                //insert the icon of the item
                 Image icon = r.Find(iconPath).GetComponent<Image>();
                 if (icon)
                     icon.sprite = selected.icon;
 
                 // insert the buttin action binding.
                 Button b = r.Find(buttonPath).GetComponent<Button>();
-                
+
                 if (b)
                 {
                     b.onClick.RemoveAllListeners();
@@ -146,7 +151,8 @@ public class UIUpgradeWindow : MonoBehaviour
 
                 activeOptions++;
             }
-            else r.gameObject.SetActive(false);
+            else
+                r.gameObject.SetActive(false);
         }
         // sizes all the elements so they dont  exceed the size of the box
         RecalculateLayout();
@@ -160,7 +166,12 @@ public class UIUpgradeWindow : MonoBehaviour
     {
         // Calculates the total available height for all options,
         // then divides it by the number of options.
-        optionHeight = (rectTransform.rect.height - verticalLayout.padding.top - verticalLayout.padding.bottom - (maxOptions - 1) * verticalLayout.spacing);
+        optionHeight = (
+            rectTransform.rect.height
+            - verticalLayout.padding.top
+            - verticalLayout.padding.bottom
+            - (maxOptions - 1) * verticalLayout.spacing
+        );
 
         if (activeOptions == maxOptions && tooltipTemplate.gameObject.activeSelf)
             optionHeight /= maxOptions + 1;
@@ -179,7 +190,8 @@ public class UIUpgradeWindow : MonoBehaviour
         // Sets the height of every active Upgrade Option button.
         foreach (RectTransform r in upgradeOptions)
         {
-            if (!r.gameObject.activeSelf)continue;
+            if (!r.gameObject.activeSelf)
+                continue;
 
             r.sizeDelta = new Vector2(r.sizeDelta.x, optionHeight);
         }
@@ -193,11 +205,9 @@ public class UIUpgradeWindow : MonoBehaviour
         // Redraws the boxes in this element if the screen size changes.
         if (lastScreen.x != Screen.width || lastScreen.y != Screen.height)
         {
-
             RecalculateLayout();
             lastScreen = new Vector2(Screen.width, Screen.height);
         }
-
     }
 
     // Start is called before the first frame update
@@ -205,8 +215,10 @@ public class UIUpgradeWindow : MonoBehaviour
     {
         // Populates all our important variables.
         verticalLayout = GetComponentInChildren<VerticalLayoutGroup>();
-        if (tooltipTemplate) tooltipTemplate.gameObject.SetActive(false);
-        if (upgradeOptionTemplate)upgradeOptions.Add(upgradeOptionTemplate);
+        if (tooltipTemplate)
+            tooltipTemplate.gameObject.SetActive(false);
+        if (upgradeOptionTemplate)
+            upgradeOptions.Add(upgradeOptionTemplate);
 
         // Get the RectTransform of this object for height calculations
         rectTransform = (RectTransform)transform;
@@ -221,6 +233,4 @@ public class UIUpgradeWindow : MonoBehaviour
         upgradeOptionTemplate = (RectTransform)transform.Find("Upgrade Option");
         tooltipTemplate = transform.Find("Tooltip").GetComponentInChildren<TextMeshProUGUI>();
     }
-
-
 }

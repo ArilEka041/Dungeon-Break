@@ -13,13 +13,16 @@ public class ProjectileWeapon : Weapon
         if (currentAttackInterval > 0)
         {
             currentAttackInterval -= Time.deltaTime;
-            if (currentAttackInterval <= 0) Attack(currentAttackCount);
+            Debug.Log($"Interval = {currentAttackInterval}");
+            if (currentAttackInterval <= 0)
+                Attack(currentAttackCount);
         }
     }
 
     public override bool CanAttack()
     {
-        if (currentAttackInterval > 0) return true;
+        if (currentAttackCount > 0)
+            return true;
         return base.CanAttack();
     }
 
@@ -28,19 +31,25 @@ public class ProjectileWeapon : Weapon
         // If no projectile prefab is assigned, leave a warning message.
         if (!currentStats.projectilePrefab)
         {
-            Debug.LogWarning(string.Format("Weapon {0} tried to attack, but no projectile prefab is assigned!", name));
+            Debug.LogWarning(
+                string.Format(
+                    "Weapon {0} tried to attack, but no projectile prefab is assigned!",
+                    name
+                )
+            );
             ActivateCooldown();
             return false;
         }
 
         // Can Attack?
-        if (!CanAttack()) return false;
+        if (!CanAttack())
+            return false;
 
         // Otherwise , calculate the angle and offset of our spawned projectile.
         float spawnAngle = GetSpawnAngle();
 
         // if there is a proc effect, play it on the player.
-        if(currentStats.procEffect)
+        if (currentStats.procEffect)
         {
             Destroy(Instantiate(currentStats.procEffect, owner.transform), 5f);
         }
@@ -54,7 +63,7 @@ public class ProjectileWeapon : Weapon
 
         prefab.weapon = this;
         prefab.owner = owner;
-        
+
         ActivateCooldown();
 
         attackCount--;
@@ -79,9 +88,10 @@ public class ProjectileWeapon : Weapon
     // rotates the facing od the point by spawnAngle
     protected virtual Vector2 GetSpawnOffset(float spawnAngle = 0)
     {
-        return Quaternion.Euler(0, 0, spawnAngle) * new Vector2(
-            Random.Range(currentStats.spawnVariance.xMin, currentStats.spawnVariance.xMax),
-            Random.Range(currentStats.spawnVariance.yMin, currentStats.spawnVariance.yMax)
-        );
+        return Quaternion.Euler(0, 0, spawnAngle)
+            * new Vector2(
+                Random.Range(currentStats.spawnVariance.xMin, currentStats.spawnVariance.xMax),
+                Random.Range(currentStats.spawnVariance.yMin, currentStats.spawnVariance.yMax)
+            );
     }
 }

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bats
   m_EditorClassIdentifier: Assembly-CSharp::MobEventData
   possibleSpawnPrefabs:
-  - {fileID: 0}
+  - {fileID: 704030251714906973, guid: 8ed90e92031edba4bad82b4e528dfa34, type: 3}
   spawnInterval: {x: 2, y: 3}
   spawnsPerTick: {x: 1, y: 1}
   duration: 60

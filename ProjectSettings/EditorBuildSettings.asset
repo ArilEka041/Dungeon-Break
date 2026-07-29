@@ -6,20 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Level 1 - Wild Plain.unity
-    guid: 8c9cfa26abfee488c85f1582747f6a02
+    path: Assets/Scenes/Title Screen.unity
+    guid: 2fcba8d1ee1d7cc44b7677b84abdd957
   - enabled: 1
     path: Assets/Scenes/Character Select.unity
     guid: 4dad12dab8e6d5f4c961016764a7dc3f
-  - enabled: 1
-    path: Assets/Scenes/Title Screen.unity
-    guid: 2fcba8d1ee1d7cc44b7677b84abdd957
   - enabled: 1
     path: Assets/Scenes/Level Select.unity
     guid: 7dee135c961c7f3478c94af6509d4276
   - enabled: 1
     path: Assets/Scenes/Power Up Screen.unity
     guid: 683ed30a41a63e14697cc0e5bdf6e9a9
+  - enabled: 1
+    path: Assets/Scenes/Level 1 - Wild Plain.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Test Area.unity
     guid: b775e747b027ae24c865235a7cab80db

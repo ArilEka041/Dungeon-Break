@@ -199,29 +199,52 @@ public class PlayerStats : EntityStats
 
     void LevelUpChecker()
     {
-        if (expirience >= expirienceCap)
+        // Loop (bukan rekursi) supaya tidak stack overflow, plus safety-break
+        // untuk jaga-jaga kalau levelRanges salah konfigurasi (expirienceCap
+        // tidak pernah naik, misalnya bernilai 0 atau level melewati semua range).
+        int safetyCounter = 0;
+
+        while (expirience >= expirienceCap)
         {
+            safetyCounter++;
+            if (safetyCounter > 1000)
+            {
+                Debug.LogError(
+                    "LevelUpChecker: expirienceCap sepertinya tidak pernah naik (cek konfigurasi Level Ranges). "
+                        + "Loop dihentikan paksa untuk mencegah crash."
+                );
+                break;
+            }
+
             level++;
             expirience -= expirienceCap;
 
-            int expirienceCapIncrease = 0;
-            // Update expirience cap based on the new level
+            bool foundRange = false;
             foreach (LevelRange range in levelRanges)
             {
                 if (level >= range.startLevel && level <= range.endLevel)
                 {
                     expirienceCap = range.expirienceCapIncrease;
+                    foundRange = true;
                     break;
                 }
             }
-            expirienceCap += expirienceCapIncrease;
+
+            if (!foundRange)
+                Debug.LogWarning(
+                    $"LevelUpChecker: tidak ada Level Range untuk level {level}, expirienceCap tetap {expirienceCap}."
+                );
+
+            if (expirienceCap <= 0)
+            {
+                Debug.LogError(
+                    "LevelUpChecker: expirienceCap <= 0, loop dihentikan paksa untuk mencegah infinite loop."
+                );
+                break;
+            }
 
             UpdateLevelText();
-
             GameManager.instance.StartLevelUp();
-
-            if (expirience >= expirienceCap)
-                LevelUpChecker();
         }
     }
 

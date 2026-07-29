@@ -16,13 +16,16 @@ public class LightningRingWeapon : ProjectileWeapon
         }
 
         // If there is no projectile assigned, set the weapon on cooldown.
-        if (!CanAttack()) return false;
+        if (!CanAttack())
+            return false;
 
         // If the cooldown is less than 0, this is the first firing of the weapon.
         // Refresh the array of selected enemies.
         if (currentCooldown <= 0)
         {
-            allSelectedEnemies = new List<EnemyStats>(FindObjectsByType<EnemyStats>(FindObjectsSortMode.None));
+            allSelectedEnemies = new List<EnemyStats>(
+                FindObjectsByType<EnemyStats>(FindObjectsSortMode.None)
+            );
             ActivateCooldown();
             currentAttackCount = attackCount;
         }
@@ -47,7 +50,6 @@ public class LightningRingWeapon : ProjectileWeapon
                 5f
             );
         }
-
 
         // If we have more than 1 attack count.
         if (attackCount > 0)
@@ -103,7 +105,7 @@ public class LightningRingWeapon : ProjectileWeapon
             {
                 es.TakeDamage(damage, transform.position);
                 ApplyBuffs(es);
-            } 
+            }
         }
     }
 }

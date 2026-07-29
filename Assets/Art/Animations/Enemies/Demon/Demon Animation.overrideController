@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Demon Animation
+  m_Controller: {fileID: 9100000, guid: a6570a7e24794084a8fc613f571a0199, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: a2889a78073b501469c41dad0bf87432, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 68ae96eea141ae345a2e297e1eb474fe, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c6ac2ddfe63aced4795e41192322004b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1674bb34edb1b5a488c92afb4303725c, type: 2}

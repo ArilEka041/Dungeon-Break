@@ -6,34 +6,72 @@ public class CharacterData : ScriptableObject
 {
     [SerializeField]
     Sprite icon;
-    public Sprite Icon { get => icon; private set => icon = value; }
+    public Sprite Icon
+    {
+        get => icon;
+        private set => icon = value;
+    }
 
     [SerializeField]
     new string name;
-    public string Name { get => name; private set => name = value; }
+    public string Name
+    {
+        get => name;
+        private set => name = value;
+    }
 
     [SerializeField]
     string fullName;
-    public string FullName { get => fullName; private set => fullName = value; }
+    public string FullName
+    {
+        get => fullName;
+        private set => fullName = value;
+    }
 
     [SerializeField]
     [TextArea]
     string characterDescription;
-    public string CharacterDescription { get => characterDescription; private set => characterDescription = value; }
+    public string CharacterDescription
+    {
+        get => characterDescription;
+        private set => characterDescription = value;
+    }
 
     [SerializeField]
     WeaponData startingWeapon;
-    public WeaponData StartingWeapon { get => startingWeapon; private set => startingWeapon = value; }
+    public WeaponData StartingWeapon
+    {
+        get => startingWeapon;
+        private set => startingWeapon = value;
+    }
 
     [System.Serializable]
     public struct Stats
     {
-        public float maxHealth, recovery, armor;
-        [Range(-1, 10)] public float moveSpeed, might, area;
-        [Range(-1, 5)] public float speed, duration;
-        [Range(-1, 10)] public int amount;
-        [Range(-1, 1)] public float cooldown;
-        [Min(-1)] public float luck, growth, greed, curse;
+        public float maxHealth,
+            recovery,
+            armor;
+
+        [Range(-1, 10)]
+        public float moveSpeed,
+            might,
+            area;
+
+        [Range(-1, 5)]
+        public float speed,
+            duration;
+
+        [Range(-1, 10)]
+        public int amount;
+
+        [Range(-1, 1)]
+        public float cooldown;
+
+        [Min(-1)]
+        public float luck,
+            growth,
+            greed,
+            curse;
         public float magnet;
         public int revival;
 
@@ -56,6 +94,7 @@ public class CharacterData : ScriptableObject
             s1.magnet += s2.magnet;
             return s1;
         }
+
         public static Stats operator *(Stats s1, Stats s2)
         {
             s1.maxHealth *= s2.maxHealth;
@@ -75,12 +114,21 @@ public class CharacterData : ScriptableObject
             s1.magnet *= s2.magnet;
             return s1;
         }
-
     }
+
     public Stats stats = new Stats
     {
-        maxHealth = 100, moveSpeed = 1, might = 1, amount = 0, area = 1,
-        luck = 1, speed = 1, duration = 1,cooldown = 1,
-        greed = 1, growth = 1, curse = 1
+        maxHealth = 100,
+        moveSpeed = 1,
+        might = 1,
+        amount = 0,
+        area = 1,
+        luck = 1,
+        speed = 1,
+        duration = 1,
+        cooldown = 1,
+        greed = 1,
+        growth = 1,
+        curse = 1,
     };
 }

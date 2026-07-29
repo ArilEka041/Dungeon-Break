@@ -234,7 +234,7 @@ public class UIPowerSelector : MonoBehaviour
         }
 #else
         if (selectedPowerUp != null)
-            SyncTicksForPowerUp(selectedPowerUp);
+            SyncTicks(selectedPowerUp);
 #endif
     }
 

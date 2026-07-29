@@ -1,0 +1,1193 @@
+fileFormatVersion: 2
+guid: 687277ebfcaa4ee4ea590dfa2d55c295
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9009337986127236547
+    second: Whip VFX_0
+  - first:
+      213: -6945543418005474178
+    second: Whip VFX_1
+  - first:
+      213: -6769138633054590810
+    second: Whip VFX_2
+  - first:
+      213: 6038532081213752827
+    second: Whip VFX_3
+  - first:
+      213: 7465630122766378622
+    second: Whip VFX_4
+  - first:
+      213: 7637667243191292680
+    second: Whip VFX_5
+  - first:
+      213: 6477379206224066116
+    second: Whip VFX_6
+  - first:
+      213: 8961852759537520620
+    second: Whip VFX_7
+  - first:
+      213: -4444908386520112408
+    second: Whip VFX_8
+  - first:
+      213: -8386138778158850298
+    second: Whip VFX_9
+  - first:
+      213: -5371527833981068552
+    second: Whip VFX_10
+  - first:
+      213: 816131922152428926
+    second: Whip VFX_11
+  - first:
+      213: 5706565512780904402
+    second: Whip VFX_12
+  - first:
+      213: 3961090246334687108
+    second: Whip VFX_13
+  - first:
+      213: 4656556454767017850
+    second: Whip VFX_14
+  - first:
+      213: 8804540833779109008
+    second: Whip VFX_15
+  - first:
+      213: -747358506182843279
+    second: Whip VFX_16
+  - first:
+      213: 8805058439010011158
+    second: Whip VFX_17
+  - first:
+      213: -4662920904071471113
+    second: Whip VFX_18
+  - first:
+      213: -6693990766164430087
+    second: Whip VFX_19
+  - first:
+      213: 63131980083868126
+    second: Whip VFX_20
+  - first:
+      213: -6773843472641339765
+    second: Whip VFX_21
+  - first:
+      213: -2954580262582425625
+    second: Whip VFX_22
+  - first:
+      213: 7626305324996913756
+    second: Whip VFX_23
+  - first:
+      213: -3783190645026721019
+    second: Whip VFX_24
+  - first:
+      213: -7621362247429177666
+    second: Whip VFX_25
+  - first:
+      213: -1210240861636419922
+    second: Whip VFX_26
+  - first:
+      213: 2326131758013892061
+    second: Whip VFX_27
+  - first:
+      213: 4554301446686971861
+    second: Whip VFX_28
+  - first:
+      213: 5796993473147327315
+    second: Whip VFX_29
+  - first:
+      213: 4041244790943009037
+    second: Whip VFX_30
+  - first:
+      213: -8461513383741717241
+    second: Whip VFX_31
+  - first:
+      213: 3853090234800801111
+    second: Whip VFX_32
+  - first:
+      213: 5396742205469619963
+    second: Whip VFX_33
+  - first:
+      213: 8179152815968359494
+    second: Whip VFX_34
+  - first:
+      213: -1878117213729685960
+    second: Whip VFX_35
+  - first:
+      213: -2321011835101298888
+    second: Whip VFX_36
+  - first:
+      213: -8339295687239017310
+    second: Whip VFX_37
+  - first:
+      213: 4628852158613042940
+    second: Whip VFX_38
+  - first:
+      213: -171479901228768254
+    second: Whip VFX_39
+  - first:
+      213: -3710276215560332284
+    second: Whip VFX_40
+  - first:
+      213: 7565133635904990233
+    second: Whip VFX_41
+  - first:
+      213: 8504018246804812962
+    second: Whip VFX_42
+  - first:
+      213: -7570197656384367821
+    second: Whip VFX_43
+  - first:
+      213: 8593705338164529457
+    second: Whip VFX_44
+  - first:
+      213: 8222129612168020496
+    second: Whip VFX_45
+  - first:
+      213: -3536559509987735816
+    second: Whip VFX_46
+  - first:
+      213: 1171372375149843497
+    second: Whip VFX_47
+  - first:
+      213: -2440598889050298745
+    second: Whip VFX_48
+  - first:
+      213: -6469029057226895795
+    second: Whip VFX_49
+  - first:
+      213: -1806778173213454097
+    second: Whip VFX_50
+  - first:
+      213: 7546272349532296702
+    second: Whip VFX_51
+  - first:
+      213: -7540183527398496133
+    second: Whip VFX_52
+  - first:
+      213: -5107007669139233928
+    second: Whip VFX_53
+  - first:
+      213: -584305018641834090
+    second: Whip VFX_54
+  - first:
+      213: 1417698774799866348
+    second: Whip VFX_55
+  - first:
+      213: -4749367177529350773
+    second: Whip VFX_56
+  - first:
+      213: 7553264013130906166
+    second: Whip VFX_57
+  - first:
+      213: 4885522579389780929
+    second: Whip VFX_58
+  - first:
+      213: 1434310168413510576
+    second: Whip VFX_59
+  - first:
+      213: -8754069495669935553
+    second: Whip VFX_60
+  - first:
+      213: -6898377520078457324
+    second: Whip VFX_61
+  - first:
+      213: -3514516908602680668
+    second: Whip VFX_62
+  - first:
+      213: 987467390857786741
+    second: Whip VFX_63
+  - first:
+      213: -5862733104357575514
+    second: Whip VFX_64
+  - first:
+      213: -7626287268316958029
+    second: Whip VFX_65
+  - first:
+      213: -2374590579887533742
+    second: Whip VFX_66
+  - first:
+      213: 3372291514891419297
+    second: Whip VFX_67
+  - first:
+      213: -1179758503844652791
+    second: Whip VFX_68
+  - first:
+      213: -7638596028549925345
+    second: Whip VFX_69
+  - first:
+      213: 3000328858216417650
+    second: Whip VFX_70
+  - first:
+      213: -164222373255770117
+    second: Whip VFX_71
+  - first:
+      213: -7936689112986287611
+    second: Whip VFX_72
+  - first:
+      213: -4770010193220476907
+    second: Whip VFX_73
+  - first:
+      213: -3042549569145629185
+    second: Whip VFX_74
+  - first:
+      213: -568994871795038066
+    second: Whip VFX_75
+  - first:
+      213: 1275179942104664488
+    second: Whip VFX_76
+  - first:
+      213: 7390292593224234677
+    second: Whip VFX_77
+  - first:
+      213: -496505251270641655
+    second: Whip VFX_78
+  - first:
+      213: 2338160694975177455
+    second: Whip VFX_79
+  - first:
+      213: -7631441611003408168
+    second: Whip VFX_80
+  - first:
+      213: 7285333587584277764
+    second: Whip VFX_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Whip VFX_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cd0c843a29970d70800000000000000
+      internalID: 9009337986127236547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_1
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e743bb57f097c9f90800000000000000
+      internalID: -6945543418005474178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_2
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8686517403f02a0800000000000000
+      internalID: -6769138633054590810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_3
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5cb813fec2dc350800000000000000
+      internalID: 6038532081213752827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_4
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7622f3ca0f3b9760800000000000000
+      internalID: 7465630122766378622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_5
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 1045
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803dd0f34e17ef960800000000000000
+      internalID: 7637667243191292680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446bc76c11644e950800000000000000
+      internalID: 6477379206224066116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_7
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef86955a95ee5c70800000000000000
+      internalID: 8961852759537520620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_8
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e260526f538052c0800000000000000
+      internalID: -4444908386520112408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_9
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f96b286337e9b80800000000000000
+      internalID: -8386138778158850298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_10
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa5f6205ef7475b0800000000000000
+      internalID: -5371527833981068552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_11
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 836
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7590cdb8ab735b00800000000000000
+      internalID: 816131922152428926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7fcc4691bc13f40800000000000000
+      internalID: 5706565512780904402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4872b00a79e98f630800000000000000
+      internalID: 3961090246334687108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_14
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7fb0f29c696f9040800000000000000
+      internalID: 4656556454767017850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_15
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c43d76d33003a70800000000000000
+      internalID: 8804540833779109008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_16
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174ea17f569d0a5f0800000000000000
+      internalID: -747358506182843279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_17
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 627
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6184fb3cff9d13a70800000000000000
+      internalID: 8805058439010011158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff9319942af94fb0800000000000000
+      internalID: -4662920904071471113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_19
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2360d4dda2a13a0800000000000000
+      internalID: -6693990766164430087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_20
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1bdde833a40e000800000000000000
+      internalID: 63131980083868126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_21
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e4d1140497ef1a0800000000000000
+      internalID: -6773843472641339765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_22
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7e46cb7e83ff6d0800000000000000
+      internalID: -2954580262582425625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_23
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 418
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a6c15894416d960800000000000000
+      internalID: 7626305324996913756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503f99d07286f7bc0800000000000000
+      internalID: -3783190645026721019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_25
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe39696a6b7b3690800000000000000
+      internalID: -7621362247429177666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_26
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae9f75395c543fe0800000000000000
+      internalID: -1210240861636419922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_27
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd54c217284184020800000000000000
+      internalID: 2326131758013892061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_28
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d713d93901243f30800000000000000
+      internalID: 4554301446686971861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_29
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 209
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353543c99de037050800000000000000
+      internalID: 5796993473147327315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d094e86d9b2651830800000000000000
+      internalID: 4041244790943009037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_31
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7058cd3986aa29a80800000000000000
+      internalID: -8461513383741717241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_32
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75504dc672de87530800000000000000
+      internalID: 3853090234800801111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_33
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf6ff55517415ea40800000000000000
+      internalID: 5396742205469619963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_34
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6441e6fa620328170800000000000000
+      internalID: 8179152815968359494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Whip VFX_35
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 0
+        width: 209
+        height: 209
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e781548569fe5e0800000000000000
+      internalID: -1878117213729685960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d63ab74f740d36d498b9cc688befcd7c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":6.0,"y":6.0},"gridSpriteSize":{"x":209.0,"y":209.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Whip VFX_0: 9009337986127236547
+      Whip VFX_1: -6945543418005474178
+      Whip VFX_10: -5371527833981068552
+      Whip VFX_11: 816131922152428926
+      Whip VFX_12: 5706565512780904402
+      Whip VFX_13: 3961090246334687108
+      Whip VFX_14: 4656556454767017850
+      Whip VFX_15: 8804540833779109008
+      Whip VFX_16: -747358506182843279
+      Whip VFX_17: 8805058439010011158
+      Whip VFX_18: -4662920904071471113
+      Whip VFX_19: -6693990766164430087
+      Whip VFX_2: -6769138633054590810
+      Whip VFX_20: 63131980083868126
+      Whip VFX_21: -6773843472641339765
+      Whip VFX_22: -2954580262582425625
+      Whip VFX_23: 7626305324996913756
+      Whip VFX_24: -3783190645026721019
+      Whip VFX_25: -7621362247429177666
+      Whip VFX_26: -1210240861636419922
+      Whip VFX_27: 2326131758013892061
+      Whip VFX_28: 4554301446686971861
+      Whip VFX_29: 5796993473147327315
+      Whip VFX_3: 6038532081213752827
+      Whip VFX_30: 4041244790943009037
+      Whip VFX_31: -8461513383741717241
+      Whip VFX_32: 3853090234800801111
+      Whip VFX_33: 5396742205469619963
+      Whip VFX_34: 8179152815968359494
+      Whip VFX_35: -1878117213729685960
+      Whip VFX_4: 7465630122766378622
+      Whip VFX_5: 7637667243191292680
+      Whip VFX_6: 6477379206224066116
+      Whip VFX_7: 8961852759537520620
+      Whip VFX_8: -4444908386520112408
+      Whip VFX_9: -8386138778158850298
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
 /// Stats is a class that is inherited by both PlayerStats and EnemyStats.
@@ -10,9 +10,9 @@ public abstract class EntityStats : MonoBehaviour
     protected float health;
 
     // Tinting system.
-    protected SpriteRenderer sprite;
+    protected SpriteRenderer[] sprites;
     protected Animator animator;
-    protected Color originalColor;
+    protected Color[] originalColors;
     protected List<Color> appliedTints = new List<Color>();
     public const float TINT_FACTOR = 4f;
 
@@ -20,7 +20,8 @@ public abstract class EntityStats : MonoBehaviour
     public class Buff
     {
         public BuffData data;
-        public float remainingDuration, nexTick;
+        public float remainingDuration,
+            nexTick;
         public int variant;
 
         public ParticleSystem effect; // Particle system associated with this buff.
@@ -36,7 +37,8 @@ public abstract class EntityStats : MonoBehaviour
             this.variant = variant;
 
             // Save the effect so that when the debuf finishes, we can remove it.
-            if (buffStats.effect) effect = Instantiate(buffStats.effect, owner.transform);
+            if (buffStats.effect)
+                effect = Instantiate(buffStats.effect, owner.transform);
             if (buffStats.tint.a > 0)
             {
                 tint = buffStats.tint;
@@ -61,13 +63,21 @@ public abstract class EntityStats : MonoBehaviour
     {
         public BuffData data;
         public int variant;
-        [Range(0f, 1f)] public float probability = 1f;
+
+        [Range(0f, 1f)]
+        public float probability = 1f;
     }
 
     protected virtual void Start()
     {
-        sprite = GetComponent<SpriteRenderer>();
-        originalColor = sprite.color;
+        sprites = GetComponentsInChildren<SpriteRenderer>(true);
+        originalColors = new Color[sprites.Length];
+
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            originalColors[i] = sprites[i].color;
+        }
+
         animator = GetComponent<Animator>();
     }
 
@@ -96,28 +106,32 @@ public abstract class EntityStats : MonoBehaviour
 
     protected virtual void UpdateColor()
     {
-        // Computes the target color.
-        Color targetColor = originalColor;
-        float totalWeight = 1f;
-        foreach (Color c in appliedTints)
+        for (int i = 0; i < sprites.Length; i++)
         {
+            Color targetColor = originalColors[i];
+            float totalWeight = 1f;
+
+            foreach (Color c in appliedTints)
+            {
+                targetColor = new Color(
+                    targetColor.r + c.r * c.a * TINT_FACTOR,
+                    targetColor.g + c.g * c.a * TINT_FACTOR,
+                    targetColor.b + c.b * c.a * TINT_FACTOR,
+                    targetColor.a
+                );
+
+                totalWeight += c.a * TINT_FACTOR;
+            }
+
             targetColor = new Color(
-                targetColor.r + c.r * c.a * TINT_FACTOR,
-                targetColor.g + c.g * c.a * TINT_FACTOR,
-                targetColor.b + c.b * c.a * TINT_FACTOR,
+                targetColor.r / totalWeight,
+                targetColor.g / totalWeight,
+                targetColor.b / totalWeight,
                 targetColor.a
             );
-            totalWeight += c.a * TINT_FACTOR;
-        }
-        targetColor = new Color(
-            targetColor.r / totalWeight,
-            targetColor.g / totalWeight,
-            targetColor.b / totalWeight,
-            targetColor.a
-        );
 
-        // Set all of our sprites' colors to the target color.
-        sprite.color = targetColor;
+            sprites[i].color = targetColor;
+        }
     }
 
     // Gets a certain buff from the active buffs list.
@@ -132,7 +146,8 @@ public abstract class EntityStats : MonoBehaviour
                 // if a variant of the buff is pecified, we must make sure out buff is the same variant before returning it.
                 if (variant >= 0)
                 {
-                    if (b.variant == variant) return b;
+                    if (b.variant == variant)
+                        return b;
                 }
                 else
                 {
@@ -205,7 +220,8 @@ public abstract class EntityStats : MonoBehaviour
             {
                 if (variant >= 0)
                 {
-                    if (b.variant == variant) toRemove.Add(b);
+                    if (b.variant == variant)
+                        toRemove.Add(b);
                 }
                 else
                 {
@@ -219,8 +235,10 @@ public abstract class EntityStats : MonoBehaviour
         {
             foreach (Buff b in toRemove)
             {
-                if (b.effect) Destroy(b.effect.gameObject);
-                if (b.tint.a > 0) RemoveTint(b.tint);
+                if (b.effect)
+                    Destroy(b.effect.gameObject);
+                if (b.tint.a > 0)
+                    RemoveTint(b.tint);
                 RemoveAnimationMultiplier(b.animationSpeed);
                 activeBuffs.Remove(b);
             }
@@ -255,27 +273,33 @@ public abstract class EntityStats : MonoBehaviour
             if (b.nexTick < 0)
             {
                 float tickDmg = b.data.GetTickDamage(b.variant);
-                if (tickDmg > 0) TakeDamage(tickDmg);
+                if (tickDmg > 0)
+                    TakeDamage(tickDmg);
                 float tickHeal = b.data.GetTickHeal(b.variant);
-                if (tickHeal > 0) RestoreHealth(tickHeal);
+                if (tickHeal > 0)
+                    RestoreHealth(tickHeal);
                 b.nexTick = s.tickInterval;
             }
 
             // If the buff has a duration of 0 or less, it will stay forever.
             // Don't reduce the maining duration.
-            if (s.duration <= 0) continue;
+            if (s.duration <= 0)
+                continue;
 
             // Also tick down on the remaining buff duration.
             b.remainingDuration -= Time.deltaTime;
-            if (b.remainingDuration < 0) expired.Add(b);
+            if (b.remainingDuration < 0)
+                expired.Add(b);
         }
 
         // We remove the buffs outside the foreach loop, as it will affect the iteration if we remove items
         // from the list while a loop is still running.
         foreach (Buff b in expired)
         {
-            if (b.effect) Destroy(b.effect.gameObject);
-            if (b.tint.a > 0) RemoveTint(b.tint);
+            if (b.effect)
+                Destroy(b.effect.gameObject);
+            if (b.tint.a > 0)
+                RemoveTint(b.tint);
             RemoveAnimationMultiplier(b.animationSpeed);
             activeBuffs.Remove(b);
         }
