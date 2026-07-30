@@ -249,7 +249,7 @@ MonoBehaviour:
     maxHealth: 50
     moveSpeed: 0.01
     damage: 5
-    knockbackMultiplier: -5
+    knockbackMultiplier: 0.0001
     resistances:
       freeze: 0
       kill: 0

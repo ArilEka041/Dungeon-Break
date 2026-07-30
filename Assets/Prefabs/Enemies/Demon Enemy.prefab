@@ -230,9 +230,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyStats
   baseStats:
     maxHealth: 25
-    moveSpeed: 1.5
+    moveSpeed: 0.1
     damage: 3
-    knockbackMultiplier: 1
+    knockbackMultiplier: 0.01
     resistances:
       freeze: 0
       kill: 0

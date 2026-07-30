@@ -50,15 +50,20 @@ public class EnemyMovement : Sortable
     {
         if (knockbackDuration > 0)
         {
-            // Apply knockback movement
             transform.position += (Vector3)(knockbackVelocity * Time.deltaTime);
             knockbackDuration -= Time.deltaTime;
         }
         else
         {
-            Move();
             HandleOutOfFrame();
         }
+    }
+
+    protected virtual void FixedUpdate()
+    {
+        // Only move via physics step when not knocked back
+        if (knockbackDuration <= 0)
+            Move();
     }
 
     // If the enemy falls outside of the frame, handle it.
@@ -108,21 +113,18 @@ public class EnemyMovement : Sortable
 
     public virtual void Move()
     {
-        // If there is a rigidbody, use it to move instead of moving the position directly.
-        // This optimises performance.
         if (rb)
         {
             rb.MovePosition(
                 Vector2.MoveTowards(
                     rb.position,
                     player.transform.position,
-                    stats.Actual.moveSpeed * Time.deltaTime
+                    stats.Actual.moveSpeed * Time.fixedDeltaTime
                 )
             );
         }
         else
         {
-            // Contantly move the enemy towards the player
             transform.position = Vector2.MoveTowards(
                 transform.position,
                 player.transform.position,

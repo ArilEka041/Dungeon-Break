@@ -106859,7 +106859,7 @@ MonoBehaviour:
   chosenCharacterName: {fileID: 1939801880}
   levelReachedDisplay: {fileID: 1067661346}
   timeSurvivedDisplay: {fileID: 360598266}
-  timeLimit: 120
+  timeLimit: 90
   stopwatchDisplay: {fileID: 829494224}
   reaperPrefab: {fileID: 7797937786624549258, guid: 17e8d0992c2eca24fb7345864d2c8df8, type: 3}
 --- !u!4 &1242206096
@@ -112185,7 +112185,7 @@ MonoBehaviour:
   events:
   - {fileID: 11400000, guid: b6fe8846fb2d2a441a44d4643a445a28, type: 2}
   - {fileID: 11400000, guid: 2136301371474e045a2407905acd017a, type: 2}
-  firstTriggerDelay: 180
+  firstTriggerDelay: 30
   triggerInterval: 30
 --- !u!114 &1367453662 stripped
 MonoBehaviour:
