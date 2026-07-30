@@ -1355,7 +1355,7 @@ GameObject:
   - component: {fileID: 1036508398}
   - component: {fileID: 1036508397}
   m_Layer: 5
-  m_Name: Level 1 - Wild Plain
+  m_Name: Level 1 - Cave Entrance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1540,7 +1540,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -114251509271222217, guid: 4cd2ae8874aa4e449a7bfa1d26b9e1e4, type: 3}
+  m_Sprite: {fileID: -6513813934789858109, guid: 7587c488bd1e44141950fdf220080f23, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2073,8 +2073,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Once a thriving haven, now a dumping ground for evil. A vampire is said
-    to be the root of this evil, but we can find only mayhem and roast chicken.
+  m_text: 'The journey begins at the mouth of an dungeon. The creatures once lives
+    within now pour into the outside world. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2101,7 +2101,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 33.95
+  m_fontSize: 36
   m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2211,7 +2211,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Wild Plain
+  m_text: Cave Entrance
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2854,13 +2854,12 @@ MonoBehaviour:
   statsUI: {fileID: 8728241378285747117}
   levels:
   - scene: {fileID: 102900000, guid: 8c9cfa26abfee488c85f1582747f6a02, type: 3}
-    sceneName: Level 1 - Wild Plain
-    displayName: Wild Plain
+    sceneName: Level 1 - Cave Entrance
+    displayName: Cave Entrance
     label: Level 1
-    description: Once a thriving haven, now a dumping ground for evil. A vampire
-      is said to be the root of this evil, but we can find only mayhem and roast
-      chicken.
-    icon: {fileID: -114251509271222217, guid: 4cd2ae8874aa4e449a7bfa1d26b9e1e4, type: 3}
+    description: 'The journey begins at the mouth of an dungeon. The creatures once
+      lives within now pour into the outside world. '
+    icon: {fileID: -6513813934789858109, guid: 7587c488bd1e44141950fdf220080f23, type: 3}
     playerModifier:
       maxHealth: 0
       recovery: 0
@@ -2889,7 +2888,7 @@ MonoBehaviour:
         debuff: 0
       curseBoosts: 0
       levelBoosts: 0
-    timeLimit: 1800
+    timeLimit: 90
     clockSpeed: 1
     extraNotes: --
   toggleTemplate: {fileID: 1036508397}
