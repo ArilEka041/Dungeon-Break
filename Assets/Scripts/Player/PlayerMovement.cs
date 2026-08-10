@@ -24,6 +24,12 @@ public class PlayerMovement : Sortable
     [HideInInspector]
     public bool isMoving;
 
+    [HideInInspector]
+    private Camera mainCam;
+
+    [HideInInspector]
+    private Vector3 mousePos;
+
     Rigidbody2D rb;
     PlayerStats player;
     PlayerAnimation playerAnim;
@@ -42,10 +48,23 @@ public class PlayerMovement : Sortable
         rb = GetComponent<Rigidbody2D>();
         playerAnim = GetComponentInChildren<PlayerAnimation>();
         lastMovedVector = Vector2.right;
+
+        mainCam = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<Camera>();
     }
 
     void Update()
     {
+        if (Keyboard.current.spaceKey.wasPressedThisFrame)
+        {
+            Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+
+            Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(mouseScreenPosition);
+
+            mouseWorldPosition.z = transform.position.z;
+
+            rb.position = mouseWorldPosition;
+        }
+
         InputManagement();
     }
 
