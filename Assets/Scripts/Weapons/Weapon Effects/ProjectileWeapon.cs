@@ -1,19 +1,26 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ProjectileWeapon : Weapon
 {
     protected float currentAttackInterval;
     protected int currentAttackCount; // Number of times this attack will happen.
+    private bool advAim = false;
 
     protected override void Update()
     {
         base.Update();
 
+        if (Keyboard.current != null && Keyboard.current.leftShiftKey.wasPressedThisFrame)
+            advAim = !advAim;
+        else if (Gamepad.current != null && Gamepad.current.leftShoulder.wasPressedThisFrame)
+            advAim = !advAim;
+
         // Otherwise, if the attack interval goes from above 0 to bellow, we also call attack.
         if (currentAttackInterval > 0)
         {
             currentAttackInterval -= Time.deltaTime;
-            Debug.Log($"Interval = {currentAttackInterval}");
+            // Debug.Log($"Interval = {currentAttackInterval}");
             if (currentAttackInterval <= 0)
                 Attack(currentAttackCount);
         }
@@ -81,6 +88,15 @@ public class ProjectileWeapon : Weapon
     // Gets which direction the projectile should face when spawning.
     protected virtual float GetSpawnAngle()
     {
+        if (advAim)
+        {
+            Vector3 mousePos = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            return Mathf.Atan2(
+                    mousePos.y - owner.transform.position.y,
+                    mousePos.x - owner.transform.position.x
+                ) * Mathf.Rad2Deg;
+        }
+
         return Mathf.Atan2(movement.lastMovedVector.y, movement.lastMovedVector.x) * Mathf.Rad2Deg;
     }
 
